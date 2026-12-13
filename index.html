@@ -4,20 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Greco Service</title>
-<meta name="theme-color" content="#0b2545">
+<meta name="theme-color" content="#1c2227">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#f2f5fa;--s:#fff;--ink:#0f1b2d;--mut:#5b6b82;--nv:#0b2545;--nv2:#14467f;--ac:#1d6fe8;--ac2:#19b6c9;--ln:#dde4ee;--ok:#1f9d6b;--wa:#e39a0b;--bad:#d64545;--sh:0 4px 14px rgba(11,37,69,.09)}
-@media(prefers-color-scheme:dark){:root{--bg:#0a1220;--s:#121d31;--ink:#e6edf7;--mut:#8fa1ba;--nv:#07111f;--nv2:#0f2e55;--ac:#4a93ff;--ac2:#3cc7d8;--ln:#22314a;--ok:#35c28b;--wa:#f0b43a;--bad:#ef7676;--sh:none}}
+:root{--bg:#f4f5f7;--s:#fff;--ink:#1c2227;--mut:#5f6b76;--nv:#1c2227;--nv2:#39424a;--ac:#d9560a;--ac2:#f59e0b;--ln:#e2e5e9;--ok:#1f9d6b;--wa:#e39a0b;--bad:#d64545;--sh:0 4px 14px rgba(28,34,39,.09)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111518;--s:#1a2024;--ink:#eef1f3;--mut:#9aa6b0;--nv:#0b0e10;--nv2:#2a3238;--ac:#ff8a3d;--ac2:#fbbf24;--ln:#2b343b;--ok:#35c28b;--wa:#f0b43a;--bad:#ef7676;--sh:none}}
+:root[data-theme=dark]{--bg:#111518;--s:#1a2024;--ink:#eef1f3;--mut:#9aa6b0;--nv:#0b0e10;--nv2:#2a3238;--ac:#ff8a3d;--ac2:#fbbf24;--ln:#2b343b;--ok:#35c28b;--wa:#f0b43a;--bad:#ef7676;--sh:none}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 header{background:linear-gradient(135deg,var(--nv),var(--nv2));color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 18px}
 body[data-view=oggi] header{padding-bottom:58px}
 .hd{display:flex;align-items:center;gap:12px;max-width:640px;margin:0 auto}
-.lg{background:#fff;border-radius:12px;padding:6px 8px;display:flex;align-items:center;justify-content:center;min-width:48px;height:48px;color:var(--nv2);font-weight:800}
-.lg img{height:36px;max-width:120px;object-fit:contain;display:block}
+.lg{background:#fff;border-radius:14px;padding:4px;display:flex;align-items:center;justify-content:center;width:54px;height:54px;flex:none}
+.lg img{width:46px;height:46px;object-fit:contain;display:block}
 .hd>div{flex:1;min-width:0}
 h1{margin:0;font-size:1.25rem;font-weight:700}
 header p{margin:1px 0 0;opacity:.8;font-size:.85rem;text-transform:capitalize}
@@ -34,11 +35,11 @@ button:active,.b:active{transform:scale(.97)}
 .kp button b{display:block;font-size:1.7rem;line-height:1.1;color:var(--ink)}
 .kp button:nth-child(2){border-left-color:var(--ac2)}.kp button:nth-child(3){border-left-color:var(--ok)}.kp button:nth-child(4){border-left-color:var(--nv2)}
 .kp button.w{border-left-color:var(--bad)}.kp button.w b{color:var(--bad)}
-.nx{margin-top:12px;padding:16px;border-radius:16px;background:linear-gradient(135deg,var(--ac),#1555b8);color:#fff;box-shadow:var(--sh)}
+.nx{margin-top:12px;padding:16px;border-radius:16px;background:linear-gradient(135deg,var(--ac),#a63f05);color:#fff;box-shadow:var(--sh)}
 .nx small{opacity:.85;font-size:.8rem}.nx b{display:block;font-size:1.2rem;margin-top:2px}.nx span{display:block;opacity:.9;font-size:.92rem;overflow-wrap:anywhere}
 .nx.e{background:var(--s);color:var(--ink);border:1px dashed var(--ln);box-shadow:none}.nx.e small{color:var(--mut)}
 .nr{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}.nr em{font-style:normal;font-weight:700}
-.nx .b{background:#fff;color:#0b2545;border:0;font-weight:700}
+.nx .b{background:#fff;color:#1c2227;border:0;font-weight:700}
 .qa{display:grid;gap:10px;margin-top:12px}
 .big{display:block;width:100%;padding:18px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--nv2),var(--nv));color:#fff;font-size:1.1rem;font-weight:700;box-shadow:var(--sh)}
 .sec{display:block;width:100%;padding:14px;border:2px solid var(--ac);border-radius:14px;background:transparent;color:var(--ac);font-weight:700}
@@ -81,12 +82,20 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);border-color
 #ts.on{opacity:1}
 :focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.st{padding:2px 14px}
+.rw,.sw,.sel{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--ln);margin:0;color:var(--ink);font-size:1rem}
+.st>:last-child{border-bottom:0}
+.st small{display:block;color:var(--mut);font-weight:400;font-size:.8rem;margin-top:2px}
+.sw input{width:24px;height:24px;accent-color:var(--ac);flex:none}
+.sel select{width:auto;margin:0}
+.gd{padding-left:20px;margin:8px 0;font-size:.9rem}.gd li{margin:6px 0}
+code{display:block;overflow-wrap:anywhere;background:var(--bg);padding:8px;border-radius:8px;font-size:.78rem;margin:8px 0}
 </style>
 </head>
 <body>
-<header><div class="hd"><span class="lg"><img src="https://grecoservice.com/wp-content/uploads/2022/12/Logo_Greco_Service_old.jpg" alt="Greco Service" onerror="this.replaceWith(document.createTextNode('GS'))"></span><div><h1>Greco Service</h1><p id="dt"></p></div><span id="op" class="pill"></span></div></header>
+<header><div class="hd"><span class="lg"><img src="logo.png" alt="Greco Service"></span><div><h1>Greco Service</h1><p id="dt"></p></div><span id="op" class="pill"></span></div></header>
 <main id="m"></main>
-<nav id="nv"><button data-tab="oggi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Oggi</button><button data-tab="chiamate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Chiamate</button><button data-tab="agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</button><button data-tab="clienti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 0 1 0 7M22 20c0-3-1.5-5-4-5.5"/></svg>Clienti</button></nav>
+<nav id="nv"><button data-tab="oggi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Oggi</button><button data-tab="chiamate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Chiamate</button><button data-tab="agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</button><button data-tab="clienti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 0 1 0 7M22 20c0-3-1.5-5-4-5.5"/></svg>Clienti</button><button data-tab="altro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Altro</button></nav>
 <dialog id="sh"></dialog>
 <div id="ts" role="status"></div>
 <script>
@@ -94,6 +103,8 @@ const $=s=>document.querySelector(s),KEY='gs.v1';
 const SV=['Telefonia mobile','Telefonia fissa','Assistenza PC','Internet e reti','Riparazione TV','Antenna','Altro'];
 let D={clients:[],calls:[],appts:[]};
 try{D=Object.assign(D,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const DEF={rem:30,ask:true,mic:false,theme:'auto'};D.set=Object.assign({},DEF,D.set);
+const applyTheme=()=>{document.documentElement.dataset.theme=D.set.theme==='auto'?'':D.set.theme};applyTheme();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('Memoria piena: esporta un backup')}};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const norm=p=>(p||'').replace(/[^\d+]/g,'').replace(/^00/,'+').replace(/^\+39/,'');
@@ -109,7 +120,7 @@ const byS=(a,b)=>a.start<b.start?-1:1;
 const inHours=d=>{d=new Date(d);const w=d.getDay(),m=d.getHours()*60+d.getMinutes();if(!w)return false;const am=m>=540&&m<780;return w===6?am:am||(m>=960&&m<1200)};
 const who=a=>D.clients.find(c=>c.id===a.cid)?.name||a.phone||'Senza nome';
 function toast(t){const e=$('#ts');e.textContent=t;e.className='on';setTimeout(()=>e.className='',2200)}
-let tab='oggi',q='',warned=0,rec=null;
+let tab='oggi',q='',warned=0,rec=null,inst=null;
 
 const st=a=>{if(a.done)return'ok';const d=new Date(a.start)-Date.now();return d<-18e5?'late':d<=18e5?'now':''};
 const BD={ok:'Fatto',late:'Scaduto',now:'Ora'};
@@ -119,7 +130,7 @@ function hdr(){$('#dt').textContent=greet()+' · '+new Date().toLocaleDateString
 function cd(a){const m=Math.round((new Date(a.start)-Date.now())/6e4);if(m<=-1)return`in corso da ${-m} min`;if(m<1)return'adesso';if(m>=1440)return fD(a.start);return'tra '+[Math.floor(m/60)&&Math.floor(m/60)+' h',m%60&&m%60+' min'].filter(Boolean).join(' ')}
 function chart(){const n=new Date(),ds=[...Array(7)].map((_,i)=>{const d=new Date(n);d.setDate(n.getDate()-6+i);return d}),v=ds.map(d=>D.calls.filter(c=>same(new Date(c.ts),d)).length),mx=Math.max(1,...v);
  return `<svg viewBox="0 0 280 100" class="ch" role="img" aria-label="Chiamate degli ultimi 7 giorni">${v.map((x,i)=>{const t=Math.round(x/mx*54);return `<rect class="${i===6?'t':''}" x="${i*40+6}" y="${72-Math.max(t,3)}" width="28" height="${Math.max(t,3)}" rx="5"/><text x="${i*40+20}" y="${67-Math.max(t,3)}" text-anchor="middle">${x||''}</text><text class="l" x="${i*40+20}" y="90" text-anchor="middle">${ds[i].toLocaleDateString('it-IT',{weekday:'short'}).slice(0,3)}</text>`}).join('')}</svg>`}
-function callRow(c){const k=D.clients.find(x=>x.id===c.cid);return `<div class="it"><div class="bd"><b>${esc(k?.name||c.phone)}</b><span>${new Date(c.ts).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${esc(c.svc)}</span>${c.txt?`<span>${esc(c.txt)}</span>`:''}</div><div class="ac"><a class="b" href="tel:${esc(c.phone)}" data-call="${esc(c.phone)}">Richiama</a><button class="b" data-appt="${c.id}">Appuntamento</button></div></div>`}
+function callRow(c){const k=D.clients.find(x=>x.id===c.cid);return `<div class="it"><div class="bd"><b>${esc(k?.name||c.phone)}</b><span>${new Date(c.ts).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${c.dir==='in'?'Ricevuta · ':c.dir==='out'?'Effettuata · ':''}${esc(c.svc)}</span>${c.txt?`<span>${esc(c.txt)}</span>`:''}</div><div class="ac"><a class="b" href="tel:${esc(c.phone)}" data-call="${esc(c.phone)}">Richiama</a><button class="b" data-appt="${c.id}">Appuntamento</button></div></div>`}
 function notifBanner(){return ('Notification' in window&&Notification.permission==='default')?`<div class="note">Attiva le notifiche per ricevere il promemoria “salva questa chiamata” e gli avvisi prima degli appuntamenti. <button class="b" data-notif>Attiva notifiche</button></div>`:''}
 
 function render(){
@@ -140,31 +151,67 @@ function render(){
  }else if(tab==='agenda'){
   const up=D.appts.filter(a=>new Date(a.start)>=day0).sort(byS);let last='';
   h=`<button class="big" data-new="appt">Nuovo appuntamento</button>`+(up.map(a=>{const d=fD(a.start),hd=d!==last?`<div class="day">${d}</div>`:'';last=d;return hd+apRow(a)}).join('')||'<p class="em">Nessun appuntamento in programma.</p>');
- }else{
+ }else if(tab==='clienti'){
   const L=D.clients.filter(c=>(c.name+c.phone).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>a.name.localeCompare(b.name));
   h=`<input id="q" type="search" placeholder="Cerca nome o numero" value="${esc(q)}" style="width:100%;padding:12px;border:1px solid var(--ln);border-radius:10px;background:var(--s);color:var(--ink)">
   <h2>${L.length} clienti</h2>${L.map(c=>`<div class="it"><div class="bd"><b>${esc(c.name)}</b><span>${esc(c.phone)}${c.notes?' · '+esc(c.notes):''}</span></div><div class="ac">${c.phone?`<a class="b" href="tel:${esc(c.phone)}" data-call="${esc(c.phone)}">Chiama</a><a class="b" href="https://wa.me/39${norm(c.phone).replace('+','')}" target="_blank" rel="noopener">WhatsApp</a>`:''}<button class="b" data-edit="${c.id}">Modifica</button></div></div>`).join('')||'<p class="em">Nessun cliente salvato.</p>'}
-  <h2>Dati</h2><div class="row" style="margin-top:0"><button data-exp>Esporta backup</button><button data-imp>Importa backup</button></div><p class="em">I dati restano su questo telefono. Esporta un backup ogni tanto.</p>${notifBanner()}<input type="file" id="fi" accept="application/json" hidden>`;
+  `;
+ }else{
+  const S=D.set,np='Notification' in window?Notification.permission:'unsupported';
+  const sw=(k,t,d)=>`<label class="sw"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" data-set="${k}"${S[k]?' checked':''}></label>`;
+  const op=(a,v)=>a.map(([x,t])=>`<option value="${x}"${v==x?' selected':''}>${t}</option>`).join('');
+  h=`<h2>Notifiche e chiamate</h2><div class="card st">
+  <div class="rw"><span><b>Notifiche</b><small>${np==='granted'?'Attive':np==='denied'?'Bloccate: riattivale dalle impostazioni del telefono':np==='unsupported'?'Non supportate da questo browser':'Da attivare'}</small></span>${np==='granted'?'<button class="b" data-ntest>Prova</button>':np==='default'?'<button class="b" data-notif>Attiva</button>':''}</div>
+  ${sw('ask','Chiedi di registrare dopo la chiamata','Chiamando dai pulsanti dell’app, al ritorno ti chiede numero e motivo.')}
+  <label class="sel"><span><b>Promemoria appuntamenti</b><small>Avviso prima dell’orario</small></span><select data-setv="rem">${op([[10,'10 min'],[15,'15 min'],[30,'30 min'],[60,'1 ora'],[120,'2 ore']],S.rem)}</select></label></div>
+  <h2>Dettatura</h2><div class="card st">${sw('mic','Microfono acceso all’apertura','Parte subito quando apri “Registra chiamata”. Esempio: “Mario Rossi, schermo rotto, domani alle 10”: data e ora vengono riconosciute da sole.')}</div>
+  <h2>Aspetto</h2><div class="card st"><label class="sel"><span><b>Tema</b></span><select data-setv="theme">${op([['auto','Automatico'],['light','Chiaro'],['dark','Scuro']],S.theme)}</select></label></div>
+  <h2>Avviso a fine chiamata (Android)</h2><div class="card"><p class="em">Il browser non può sapere quando una chiamata finisce. Con l’app gratuita MacroDroid ottieni una notifica a ogni chiamata terminata, ricevuta o effettuata, che apre il gestionale con il numero già inserito.</p>
+  <ol class="gd"><li>Installa <b>MacroDroid</b> dal Play Store e concedi le autorizzazioni richieste.</li><li>Crea una macro con trigger <b>Chiamata terminata</b>, qualsiasi numero.</li><li>Aggiungi l’azione <b>Mostra notifica</b> con testo “Registra la chiamata con {call_number}”, e come azione al tocco <b>apri indirizzo web</b> con questo link:<code>${esc(location.origin+location.pathname)}?call={call_number}</code></li><li>Salva e attiva la macro. Per le chiamate perse crea una macro uguale con il trigger delle chiamate perse.</li></ol>
+  <button class="b" data-copy>Copia indirizzo</button><p class="em">I nomi dei comandi possono cambiare un po’ tra le versioni di MacroDroid.</p></div>
+  <h2>Dati</h2><div class="row" style="margin-top:0"><button data-exp>Esporta backup</button><button data-imp>Importa backup</button></div><p class="em">I dati restano su questo telefono: esporta un backup ogni tanto.</p><button class="b x" data-wipe>Cancella tutti i dati</button>
+  ${inst?'<h2>Installazione</h2><button class="big" data-inst>Installa l’app sul telefono</button>':''}
+  <p class="em" style="margin-top:22px;text-align:center">Greco Service · Porto Cesareo (LE)</p><input type="file" id="fi" accept="application/json" hidden>`;
  }
  $('#m').innerHTML=h;
  const qi=$('#q');if(qi)qi.oninput=e=>{q=e.target.value;const p=e.target.selectionStart;render();const x=$('#q');x.focus();x.setSelectionRange(p,p)};
  const fi=$('#fi');if(fi)fi.onchange=importB;
 }
 
+const WD=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],MS=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+function parseWhen(s){
+ s=s.toLowerCase().replace(/[’']/g,' ').replace(/\b(luned|marted|mercoled|gioved|venerd)i\b/g,'$1ì');
+ const n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());let d=null,hasD=true;
+ if(/\bdopodomani\b/.test(s)){d=new Date(t0);d.setDate(d.getDate()+2)}
+ else if(/\bdomani\b/.test(s)){d=new Date(t0);d.setDate(d.getDate()+1)}
+ else{
+  const m=s.match(new RegExp('\\b(\\d{1,2})\\s+('+MS.join('|')+')\\b'));
+  if(m){d=new Date(n.getFullYear(),MS.indexOf(m[2]),+m[1]);if(d<t0)d.setFullYear(d.getFullYear()+1)}
+  else{const i=WD.findIndex(w=>s.includes(w));if(i>=0){d=new Date(t0);let k=(i-n.getDay()+7)%7;if(k===0)k=7;d.setDate(d.getDate()+k)}}
+ }
+ let H=null,M=0;const t=s.match(/\b(?:alle|ore|all)\s*(\d{1,2}|una)\b(?:\s*[:.]\s*(\d{2})|\s+e\s+(mezza|mezzo|un quarto|\d{1,2}))?/);
+ if(t){H=t[1]==='una'?1:+t[1];M=t[2]?+t[2]:t[3]?(/mezz/.test(t[3])?30:/quarto/.test(t[3])?15:+t[3]):0;
+  if(H<12&&/pomeriggio|sera/.test(s))H+=12;else if(H>=1&&H<=8&&!/mattin/.test(s))H+=12;if(H>23||M>59)return null}
+ if(!d&&H===null)return null;
+ if(!d){d=new Date(t0);d.setHours(H,M);if(d<n)d.setDate(d.getDate()+1);return d}
+ d.setHours(H===null?9:H,H===null?0:M,0,0);return d;
+}
 function msg(t){const m=$('#msg');if(m)m.textContent=t}
 function openSheet(o={}){
  const c=client(o.phone),sh=$('#sh');warned=0;
  const nx=new Date();nx.setDate(nx.getDate()+1);nx.setHours(9,0,0,0);
- sh.innerHTML=`<form id="f"><h2>${o.call?'Registra chiamata':'Nuovo appuntamento'}</h2>
+ sh.innerHTML=`<form id="f"><h2>${o.call?(o.dir==='in'?'Chiamata ricevuta':o.dir==='out'?'Chiamata effettuata':'Registra chiamata'):'Nuovo appuntamento'}</h2>
  <label>Numero<div class="r"><input name="phone" type="tel" inputmode="tel" autocomplete="off" value="${esc(o.phone||'')}"><button type="button" id="pa">Incolla</button></div></label>
  <label>Nome<input name="name" value="${esc(c?.name||'')}" placeholder="Nome e cognome"></label>
  <label>Servizio<select name="svc">${SV.map(s=>`<option${s===o.svc?' selected':''}>${s}</option>`).join('')}</select></label>
  <label>Cosa serve<div class="r"><textarea name="txt" rows="3" placeholder="Scrivi o detta con il microfono">${esc(o.txt||'')}</textarea><button type="button" id="mic">Detta</button></div></label>
  <label class="ck"><input type="checkbox" name="ap"${o.call?'':' checked'}> Segna appuntamento</label>
- <div id="apb"${o.call?' hidden':''}><input type="datetime-local" name="when" value="${iso(nx)}"></div>
+ <div id="apb"${o.call?' hidden':''}><input type="datetime-local" name="when" value="${iso(nx)}"></div><p id="hint" class="em"></p>
  <p id="msg" role="alert"></p>
  <div class="row"><button type="button" id="x">Annulla</button><button class="pri">Salva</button></div></form>`;
- const f=$('#f');
+ const f=$('#f'),E=f.elements;
+ const auto=()=>{const w=parseWhen(E.txt.value);if(w){E.ap.checked=true;$('#apb').hidden=false;E.when.value=iso(w);$('#hint').textContent='Appuntamento riconosciuto: '+fD(w)+' alle '+fT(w)}};
+ E.txt.onchange=auto;
  f.elements.ap.onchange=()=>$('#apb').hidden=!f.elements.ap.checked;
  f.elements.phone.onblur=()=>{const k=client(f.elements.phone.value);if(k&&!f.elements.name.value)f.elements.name.value=k.name};
  $('#pa').onclick=()=>navigator.clipboard.readText().then(t=>{const m=t.match(/\+?\d[\d\s().-]{6,}\d/);if(m){f.elements.phone.value=m[0].trim();f.elements.phone.onblur()}else msg('Negli appunti non c’è nessun numero.')}).catch(()=>msg('Permesso negato: incolla il numero a mano.'));
@@ -174,7 +221,7 @@ function openSheet(o={}){
   if(!R)return msg('Dettatura non disponibile: usa il microfono della tastiera.');
   if(rec)return rec.stop();
   const ta=f.elements.txt,base=ta.value?ta.value.trim()+' ':'',b=this;rec=new R();rec.lang='it-IT';rec.interimResults=true;rec.continuous=true;
-  rec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;ta.value=base+t};
+  rec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;ta.value=base+t;auto()};
   rec.onerror=e=>msg(e.error==='not-allowed'?'Consenti il microfono nelle impostazioni del browser.':'Dettatura interrotta.');
   rec.onend=()=>{rec=null;b.textContent='Detta';b.classList.remove('on')};
   rec.start();b.textContent='Stop';b.classList.add('on');
@@ -186,11 +233,12 @@ function openSheet(o={}){
   let w;if(v.ap){w=new Date(v.when);if(isNaN(w))return msg('Scegli data e ora.');if(!inHours(w)&&!warned){warned=1;return msg('Orario fuori dall’apertura del negozio. Tocca Salva per confermare.')}}
   let k=client(p);if(!k){k={id:uid(),name:nm||p,phone:p,notes:''};D.clients.push(k)}else if(nm)k.name=nm;
   const txt=v.txt.trim();
-  if(o.call)D.calls.unshift({id:uid(),ts:Date.now(),phone:p,cid:k.id,svc:v.svc,txt});
+  if(o.call)D.calls.unshift({id:uid(),ts:Date.now(),phone:p,cid:k.id,svc:v.svc,txt,dir:o.dir||''});
   if(w)D.appts.push({id:uid(),start:iso(w),cid:k.id,phone:p,title:v.svc+(txt?': '+txt:'')});
   save();sh.close();render();sched();toast(w?'Salvato e in agenda':'Chiamata salvata');
  };
  if(!sh.open)sh.showModal();
+ if(o.call&&D.set.mic)setTimeout(()=>$('#mic').click(),350);
 }
 function openClient(id){
  const c=D.clients.find(x=>x.id===id),sh=$('#sh');
@@ -201,20 +249,20 @@ function openClient(id){
  sh.showModal();
 }
 function exportB(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='greco-service-backup-'+iso(new Date()).slice(0,10)+'.json';a.click()}
-function importB(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{const j=JSON.parse(t);if(!Array.isArray(j.clients))throw 0;if(confirm('Sostituire i dati attuali con il backup?')){D={clients:j.clients,calls:j.calls||[],appts:j.appts||[]};save();render();sched();toast('Backup importato')}}).catch(()=>toast('File non valido'))}
+function importB(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{const j=JSON.parse(t);if(!Array.isArray(j.clients))throw 0;if(confirm('Sostituire i dati attuali con il backup?')){D={clients:j.clients,calls:j.calls||[],appts:j.appts||[],set:Object.assign({},DEF,j.set)};applyTheme();save();render();sched();toast('Backup importato')}}).catch(()=>toast('File non valido'))}
 
 async function notify(t,b,url){
  if(!('Notification' in window)||Notification.permission!=='granted')return;
  try{const r=await navigator.serviceWorker.ready;r.showNotification(t,{body:b,icon:'icon-192.png',badge:'icon-192.png',data:{url},tag:url})}catch(e){new Notification(t,{body:b})}
 }
 let T=[];
-function sched(){T.forEach(clearTimeout);T=[];D.appts.filter(a=>!a.done).forEach(a=>{const w=new Date(a.start)-Date.now()-18e5;if(w>0&&w<864e5)T.push(setTimeout(()=>notify('Appuntamento alle '+fT(a.start),who(a)+' · '+a.title,'./'),w))})}
+function sched(){T.forEach(clearTimeout);T=[];D.appts.filter(a=>!a.done).forEach(a=>{const w=new Date(a.start)-Date.now()-D.set.rem*6e4;if(w>0&&w<864e5)T.push(setTimeout(()=>notify('Appuntamento alle '+fT(a.start),who(a)+' · '+a.title,'./'),w))})}
 
 document.addEventListener('click',e=>{
  const t=e.target,g=s=>t.closest(s);let x;
  if(x=g('[data-tab]')){tab=x.dataset.tab;render();scrollTo(0,0)}
  else if(x=g('[data-new]'))openSheet({call:x.dataset.new==='call'});
- else if(x=g('[data-call]')){const p=x.dataset.call;localStorage.setItem('gs.pend',JSON.stringify({p,t:Date.now()}));notify('Registra la chiamata','Tocca per salvare '+p+' e annotare cosa serve','./?call='+encodeURIComponent(p))}
+ else if(x=g('[data-call]')){const p=x.dataset.call;if(D.set.ask){localStorage.setItem('gs.pend',JSON.stringify({p,t:Date.now()}));notify('Registra la chiamata','Tocca per salvare '+p+' e annotare cosa serve','./?call='+encodeURIComponent(p)+'&t=out')}}
  else if(x=g('[data-appt]')){const c=D.calls.find(k=>k.id===x.dataset.appt);openSheet({phone:c.phone,svc:c.svc,txt:c.txt})}
  else if(x=g('[data-done]')){const a=D.appts.find(k=>k.id===x.dataset.done);a.done=!a.done;save();render();sched()}
  else if(x=g('[data-del]')){if(confirm('Eliminare questo appuntamento?')){D.appts=D.appts.filter(k=>k.id!==x.dataset.del);save();render();sched()}}
@@ -222,17 +270,23 @@ document.addEventListener('click',e=>{
  else if(g('[data-exp]'))exportB();
  else if(g('[data-imp]'))$('#fi').click();
  else if(g('[data-notif]'))Notification.requestPermission().then(()=>{render();sched()});
+ else if(g('[data-ntest]'))notify('Notifica di prova','Le notifiche funzionano.','./');
+ else if(g('[data-copy]')){const u=location.origin+location.pathname+'?call={call_number}';(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Indirizzo copiato')).catch(()=>prompt('Copia questo indirizzo:',u))}
+ else if(g('[data-wipe]')){if(confirm('Cancellare tutti i dati dal telefono? Esporta prima un backup.')&&confirm('Sei sicuro? Non si può annullare.')){D={clients:[],calls:[],appts:[],set:D.set};save();render();sched()}}
+ else if(g('[data-inst]')&&inst){inst.prompt();inst=null;render()}
 });
 
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.set){D.set[t.dataset.set]=t.checked;save()}else if(t.dataset&&t.dataset.setv){D.set[t.dataset.setv]=isNaN(t.value)?t.value:+t.value;save();if(t.dataset.setv==='theme')applyTheme();sched()}});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;if(tab==='altro')render()});
 function handle(url){
- const u=new URL(url,location.href),p=u.searchParams;let ph=p.get('call');
+ const u=new URL(url,location.href),p=u.searchParams;let ph=p.get('call');if(ph)ph=(/^\s/.test(ph)?'+':'')+ph.replace(/\s/g,'');
  if(!ph){const m=(p.get('text')||p.get('title')||'').match(/\+?\d[\d\s().-]{6,}\d/);if(m)ph=m[0].trim()}
- if(ph&&!$('#sh').open){history.replaceState(null,'',location.pathname);openSheet({phone:ph,call:true})}
+ if(ph&&!$('#sh').open){history.replaceState(null,'',location.pathname);openSheet({phone:ph,call:true,dir:p.get('t')})}
 }
 function pending(){
  let o;try{o=JSON.parse(localStorage.getItem('gs.pend')||'null')}catch(e){}
  if(!o)return;localStorage.removeItem('gs.pend');
- if(Date.now()-o.t>4000&&Date.now()-o.t<144e5&&!$('#sh').open)openSheet({phone:o.p,call:true});
+ if(Date.now()-o.t>4000&&Date.now()-o.t<144e5&&!$('#sh').open)openSheet({phone:o.p,call:true,dir:'out'});
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){pending();render()}});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.url)handle(e.data.url)})}
