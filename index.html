@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Greco Service</title>
+<meta name="theme-color" content="#0e5c4b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#eef1ee;--s:#fff;--ink:#12201b;--mut:#5d6b64;--g:#0e5c4b;--gt:#fff;--br:#b8862b;--ln:#d5dbd6;--bad:#c23b3b}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1512;--s:#16211d;--ink:#e8efeb;--mut:#92a39a;--g:#3fb596;--gt:#06231b;--br:#d8a94c;--ln:#27362f;--bad:#ef7676}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{background:var(--g);color:var(--gt);padding:calc(14px + env(safe-area-inset-top)) 16px 12px;border-bottom:4px solid var(--br)}
+h1{margin:0;font-size:1.35rem;letter-spacing:.2px}
+header p{margin:2px 0 0;opacity:.85;font-size:.9rem;text-transform:capitalize}
+main{padding:14px 14px 0;max-width:640px;margin:0 auto}
+h2{font-size:1rem;margin:22px 0 8px;color:var(--mut);font-weight:600}
+button,.b,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.big{display:block;width:100%;padding:20px;border:0;border-radius:14px;background:var(--g);color:var(--gt);font-size:1.2rem;font-weight:700;box-shadow:0 3px 0 var(--br)}
+.sec{display:block;width:100%;margin-top:10px;padding:14px;border:2px solid var(--g);border-radius:14px;background:transparent;font-weight:600}
+.it{display:flex;gap:12px;align-items:center;background:var(--s);border:1px solid var(--ln);border-radius:12px;padding:12px;margin-bottom:8px}
+.it.dn{opacity:.5}
+.tm{font-weight:700;min-width:48px;color:var(--g)}
+.bd{flex:1;min-width:0}.bd b,.bd span{display:block;overflow-wrap:anywhere}.bd span{color:var(--mut);font-size:.92rem}
+.ac{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.b{padding:8px 10px;border:1px solid var(--ln);border-radius:9px;background:var(--bg);text-decoration:none;font-size:.88rem;display:inline-block}
+.b.x{color:var(--bad)}
+.em{color:var(--mut);margin:6px 2px}
+.note{background:var(--s);border-left:4px solid var(--br);padding:10px 12px;border-radius:8px;margin-top:14px;font-size:.92rem}
+.day{font-weight:700;margin:18px 0 8px;text-transform:capitalize}
+nav{position:fixed;inset:auto 0 0 0;display:flex;background:var(--s);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:16px 4px;border:0;background:none;font-weight:600;color:var(--mut);border-top:3px solid transparent}
+nav button[aria-current=true]{color:var(--g);border-top-color:var(--br)}
+dialog{width:min(94vw,520px);max-height:92vh;border:0;border-radius:16px;padding:18px;background:var(--s);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h2{margin:0 0 10px;color:var(--ink);font-size:1.2rem}
+label{display:block;margin:10px 0 0;font-size:.88rem;color:var(--mut)}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;margin-top:4px;padding:11px;border:1px solid var(--ln);border-radius:9px;background:var(--bg)}
+.r{display:flex;gap:8px;align-items:flex-start;margin-top:4px}.r input,.r textarea{margin-top:0;flex:1}
+.r button,.row button{padding:11px 12px;border:1px solid var(--ln);border-radius:9px;background:var(--bg)}
+.r button.on{background:var(--bad);color:#fff;border-color:var(--bad)}
+.ck{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:1rem;margin-top:14px}
+.row{display:flex;gap:8px;margin-top:16px}.row button{flex:1}
+.pri{background:var(--g)!important;color:var(--gt);border-color:var(--g)!important;font-weight:700}
+#msg{min-height:1.2em;margin:8px 0 0;color:var(--bad);font-size:.9rem}
+#ts{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .2s}
+#ts.on{opacity:1}
+:focus-visible{outline:3px solid var(--br);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><h1>Greco Service</h1><p id="dt"></p></header>
+<main id="m"></main>
+<nav id="nv"><button data-tab="oggi">Oggi</button><button data-tab="chiamate">Chiamate</button><button data-tab="agenda">Agenda</button><button data-tab="clienti">Clienti</button></nav>
+<dialog id="sh"></dialog>
+<div id="ts" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),KEY='gs.v1';
+const SV=['Telefonia mobile','Telefonia fissa','Assistenza PC','Internet e reti','Riparazione TV','Antenna','Altro'];
+let D={clients:[],calls:[],appts:[]};
+try{D=Object.assign(D,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('Memoria piena: esporta un backup')}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const norm=p=>(p||'').replace(/[^\d+]/g,'').replace(/^00/,'+').replace(/^\+39/,'');
+const client=p=>norm(p)?D.clients.find(c=>norm(c.phone)===norm(p)):undefined;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const z=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`;
+const fD=d=>new Date(d).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+const fT=d=>new Date(d).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+const same=(a,b)=>a.toDateString()===b.toDateString();
+const byS=(a,b)=>a.start<b.start?-1:1;
+// Orari: lun-ven 9-13 e 16-20, sabato 9-13
+const inHours=d=>{d=new Date(d);const w=d.getDay(),m=d.getHours()*60+d.getMinutes();if(!w)return false;const am=m>=540&&m<780;return w===6?am:am||(m>=960&&m<1200)};
+const who=a=>D.clients.find(c=>c.id===a.cid)?.name||a.phone||'Senza nome';
+function toast(t){const e=$('#ts');e.textContent=t;e.className='on';setTimeout(()=>e.className='',2200)}
+let tab='oggi',q='',warned=0,rec=null;
+
+function apRow(a){return `<div class="it${a.done?' dn':''}"><div class="tm">${fT(a.start)}</div><div class="bd"><b>${esc(who(a))}</b><span>${esc(a.title)}</span></div><div class="ac">${a.phone?`<a class="b" href="tel:${esc(a.phone)}" data-call="${esc(a.phone)}">Chiama</a>`:''}<button class="b" data-done="${a.id}">${a.done?'Riapri':'Fatto'}</button><button class="b x" data-del="${a.id}" aria-label="Elimina appuntamento">✕</button></div></div>`}
+function callRow(c){const k=D.clients.find(x=>x.id===c.cid);return `<div class="it"><div class="bd"><b>${esc(k?.name||c.phone)}</b><span>${new Date(c.ts).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${esc(c.svc)}</span>${c.txt?`<span>${esc(c.txt)}</span>`:''}</div><div class="ac"><a class="b" href="tel:${esc(c.phone)}" data-call="${esc(c.phone)}">Richiama</a><button class="b" data-appt="${c.id}">Appuntamento</button></div></div>`}
+function notifBanner(){return ('Notification' in window&&Notification.permission==='default')?`<div class="note">Attiva le notifiche per ricevere il promemoria “salva questa chiamata” e gli avvisi prima degli appuntamenti. <button class="b" data-notif>Attiva notifiche</button></div>`:''}
+
+function render(){
+ document.querySelectorAll('#nv button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab));
+ $('#dt').textContent=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+ const n=new Date(),day0=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+ let h='';
+ if(tab==='oggi'){
+  const td=D.appts.filter(a=>same(new Date(a.start),n)).sort(byS);
+  h=`<button class="big" data-new="call">Registra chiamata</button><button class="sec" data-new="appt">Nuovo appuntamento</button>${notifBanner()}<h2>Appuntamenti di oggi</h2>${td.map(apRow).join('')||'<p class="em">Nessun appuntamento oggi.</p>'}<h2>Ultime chiamate</h2>${D.calls.slice(0,3).map(callRow).join('')||'<p class="em">Dopo una chiamata tocca “Registra chiamata” per salvare numero e motivo.</p>'}`;
+ }else if(tab==='chiamate'){
+  h=`<button class="big" data-new="call">Registra chiamata</button><div class="note">Il telefono non permette alle app web di leggere il registro chiamate. Chiama dai pulsanti “Chiama” dell’app: al ritorno ti chiede di salvare il numero. Per le chiamate ricevute usa “Registra chiamata” o “Incolla”.</div><h2>Registro chiamate</h2>${D.calls.slice(0,100).map(callRow).join('')||'<p class="em">Nessuna chiamata registrata.</p>'}`;
+ }else if(tab==='agenda'){
+  const up=D.appts.filter(a=>new Date(a.start)>=day0).sort(byS);let last='';
+  h=`<button class="big" data-new="appt">Nuovo appuntamento</button>`+(up.map(a=>{const d=fD(a.start),hd=d!==last?`<div class="day">${d}</div>`:'';last=d;return hd+apRow(a)}).join('')||'<p class="em">Nessun appuntamento in programma.</p>');
+ }else{
+  const L=D.clients.filter(c=>(c.name+c.phone).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>a.name.localeCompare(b.name));
+  h=`<input id="q" type="search" placeholder="Cerca nome o numero" value="${esc(q)}" style="width:100%;padding:12px;border:1px solid var(--ln);border-radius:10px;background:var(--s);color:var(--ink)">
+  <h2>${L.length} clienti</h2>${L.map(c=>`<div class="it"><div class="bd"><b>${esc(c.name)}</b><span>${esc(c.phone)}${c.notes?' · '+esc(c.notes):''}</span></div><div class="ac">${c.phone?`<a class="b" href="tel:${esc(c.phone)}" data-call="${esc(c.phone)}">Chiama</a><a class="b" href="https://wa.me/39${norm(c.phone).replace('+','')}" target="_blank" rel="noopener">WhatsApp</a>`:''}<button class="b" data-edit="${c.id}">Modifica</button></div></div>`).join('')||'<p class="em">Nessun cliente salvato.</p>'}
+  <h2>Dati</h2><div class="row" style="margin-top:0"><button data-exp>Esporta backup</button><button data-imp>Importa backup</button></div><p class="em">I dati restano su questo telefono. Esporta un backup ogni tanto.</p>${notifBanner()}<input type="file" id="fi" accept="application/json" hidden>`;
+ }
+ $('#m').innerHTML=h;
+ const qi=$('#q');if(qi)qi.oninput=e=>{q=e.target.value;const p=e.target.selectionStart;render();const x=$('#q');x.focus();x.setSelectionRange(p,p)};
+ const fi=$('#fi');if(fi)fi.onchange=importB;
+}
+
+function msg(t){const m=$('#msg');if(m)m.textContent=t}
+function openSheet(o={}){
+ const c=client(o.phone),sh=$('#sh');warned=0;
+ const nx=new Date();nx.setDate(nx.getDate()+1);nx.setHours(9,0,0,0);
+ sh.innerHTML=`<form id="f"><h2>${o.call?'Registra chiamata':'Nuovo appuntamento'}</h2>
+ <label>Numero<div class="r"><input name="phone" type="tel" inputmode="tel" autocomplete="off" value="${esc(o.phone||'')}"><button type="button" id="pa">Incolla</button></div></label>
+ <label>Nome<input name="name" value="${esc(c?.name||'')}" placeholder="Nome e cognome"></label>
+ <label>Servizio<select name="svc">${SV.map(s=>`<option${s===o.svc?' selected':''}>${s}</option>`).join('')}</select></label>
+ <label>Cosa serve<div class="r"><textarea name="txt" rows="3" placeholder="Scrivi o detta con il microfono">${esc(o.txt||'')}</textarea><button type="button" id="mic">Detta</button></div></label>
+ <label class="ck"><input type="checkbox" name="ap"${o.call?'':' checked'}> Segna appuntamento</label>
+ <div id="apb"${o.call?' hidden':''}><input type="datetime-local" name="when" value="${iso(nx)}"></div>
+ <p id="msg" role="alert"></p>
+ <div class="row"><button type="button" id="x">Annulla</button><button class="pri">Salva</button></div></form>`;
+ const f=$('#f');
+ f.ap.onchange=()=>$('#apb').hidden=!f.ap.checked;
+ f.phone.onblur=()=>{const k=client(f.phone.value);if(k&&!f.name.value)f.name.value=k.name};
+ $('#pa').onclick=()=>navigator.clipboard.readText().then(t=>{const m=t.match(/\+?\d[\d\s().-]{6,}\d/);if(m){f.phone.value=m[0].trim();f.phone.onblur()}else msg('Negli appunti non c’è nessun numero.')}).catch(()=>msg('Permesso negato: incolla il numero a mano.'));
+ $('#x').onclick=()=>{if(rec)rec.stop();sh.close()};
+ $('#mic').onclick=function(){
+  const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!R)return msg('Dettatura non disponibile: usa il microfono della tastiera.');
+  if(rec)return rec.stop();
+  const ta=f.txt,base=ta.value?ta.value.trim()+' ':'',b=this;rec=new R();rec.lang='it-IT';rec.interimResults=true;rec.continuous=true;
+  rec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;ta.value=base+t};
+  rec.onerror=e=>msg(e.error==='not-allowed'?'Consenti il microfono nelle impostazioni del browser.':'Dettatura interrotta.');
+  rec.onend=()=>{rec=null;b.textContent='Detta';b.classList.remove('on')};
+  rec.start();b.textContent='Stop';b.classList.add('on');
+ };
+ f.onsubmit=e=>{
+  e.preventDefault();if(rec)rec.stop();
+  const v=Object.fromEntries(new FormData(f)),p=v.phone.trim(),nm=v.name.trim();
+  if(!p&&!nm)return msg('Inserisci un numero o un nome.');
+  let w;if(v.ap){w=new Date(v.when);if(isNaN(w))return msg('Scegli data e ora.');if(!inHours(w)&&!warned){warned=1;return msg('Orario fuori dall’apertura del negozio. Tocca Salva per confermare.')}}
+  let k=client(p);if(!k){k={id:uid(),name:nm||p,phone:p,notes:''};D.clients.push(k)}else if(nm)k.name=nm;
+  const txt=v.txt.trim();
+  if(o.call)D.calls.unshift({id:uid(),ts:Date.now(),phone:p,cid:k.id,svc:v.svc,txt});
+  if(w)D.appts.push({id:uid(),start:iso(w),cid:k.id,phone:p,title:v.svc+(txt?': '+txt:'')});
+  save();sh.close();render();sched();toast(w?'Salvato e in agenda':'Chiamata salvata');
+ };
+ if(!sh.open)sh.showModal();
+}
+function openClient(id){
+ const c=D.clients.find(x=>x.id===id),sh=$('#sh');
+ sh.innerHTML=`<form id="f"><h2>Cliente</h2><label>Nome<input name="name" value="${esc(c.name)}"></label><label>Numero<input name="phone" type="tel" value="${esc(c.phone)}"></label><label>Note<textarea name="notes" rows="3">${esc(c.notes)}</textarea></label><div class="row"><button type="button" id="x">Annulla</button><button type="button" id="d" class="b x">Elimina</button><button class="pri">Salva</button></div></form>`;
+ $('#x').onclick=()=>sh.close();
+ $('#d').onclick=()=>{if(confirm('Eliminare il cliente? Chiamate e appuntamenti restano.')){D.clients=D.clients.filter(x=>x.id!==id);save();sh.close();render()}};
+ $('#f').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));Object.assign(c,{name:v.name.trim()||c.name,phone:v.phone.trim(),notes:v.notes.trim()});save();sh.close();render()};
+ sh.showModal();
+}
+function exportB(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='greco-service-backup-'+iso(new Date()).slice(0,10)+'.json';a.click()}
+function importB(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{const j=JSON.parse(t);if(!Array.isArray(j.clients))throw 0;if(confirm('Sostituire i dati attuali con il backup?')){D={clients:j.clients,calls:j.calls||[],appts:j.appts||[]};save();render();sched();toast('Backup importato')}}).catch(()=>toast('File non valido'))}
+
+async function notify(t,b,url){
+ if(!('Notification' in window)||Notification.permission!=='granted')return;
+ try{const r=await navigator.serviceWorker.ready;r.showNotification(t,{body:b,icon:'icon-192.png',badge:'icon-192.png',data:{url},tag:url})}catch(e){new Notification(t,{body:b})}
+}
+let T=[];
+function sched(){T.forEach(clearTimeout);T=[];D.appts.filter(a=>!a.done).forEach(a=>{const w=new Date(a.start)-Date.now()-18e5;if(w>0&&w<864e5)T.push(setTimeout(()=>notify('Appuntamento alle '+fT(a.start),who(a)+' · '+a.title,'./'),w))})}
+
+document.addEventListener('click',e=>{
+ const t=e.target,g=s=>t.closest(s);let x;
+ if(x=g('[data-tab]')){tab=x.dataset.tab;render();scrollTo(0,0)}
+ else if(x=g('[data-new]'))openSheet({call:x.dataset.new==='call'});
+ else if(x=g('[data-call]')){const p=x.dataset.call;localStorage.setItem('gs.pend',JSON.stringify({p,t:Date.now()}));notify('Registra la chiamata','Tocca per salvare '+p+' e annotare cosa serve','./?call='+encodeURIComponent(p))}
+ else if(x=g('[data-appt]')){const c=D.calls.find(k=>k.id===x.dataset.appt);openSheet({phone:c.phone,svc:c.svc,txt:c.txt})}
+ else if(x=g('[data-done]')){const a=D.appts.find(k=>k.id===x.dataset.done);a.done=!a.done;save();render();sched()}
+ else if(x=g('[data-del]')){if(confirm('Eliminare questo appuntamento?')){D.appts=D.appts.filter(k=>k.id!==x.dataset.del);save();render();sched()}}
+ else if(x=g('[data-edit]'))openClient(x.dataset.edit);
+ else if(g('[data-exp]'))exportB();
+ else if(g('[data-imp]'))$('#fi').click();
+ else if(g('[data-notif]'))Notification.requestPermission().then(()=>{render();sched()});
+});
+
+function handle(url){
+ const u=new URL(url,location.href),p=u.searchParams;let ph=p.get('call');
+ if(!ph){const m=(p.get('text')||p.get('title')||'').match(/\+?\d[\d\s().-]{6,}\d/);if(m)ph=m[0].trim()}
+ if(ph&&!$('#sh').open){history.replaceState(null,'',location.pathname);openSheet({phone:ph,call:true})}
+}
+function pending(){
+ let o;try{o=JSON.parse(localStorage.getItem('gs.pend')||'null')}catch(e){}
+ if(!o)return;localStorage.removeItem('gs.pend');
+ if(Date.now()-o.t>4000&&Date.now()-o.t<144e5&&!$('#sh').open)openSheet({phone:o.p,call:true});
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){pending();render()}});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.url)handle(e.data.url)})}
+render();sched();handle(location.href);
+</script>
+</body>
+</html>
