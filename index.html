@@ -4,58 +4,89 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Greco Service</title>
-<meta name="theme-color" content="#0e5c4b">
+<meta name="theme-color" content="#0b2545">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#eef1ee;--s:#fff;--ink:#12201b;--mut:#5d6b64;--g:#0e5c4b;--gt:#fff;--br:#b8862b;--ln:#d5dbd6;--bad:#c23b3b}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1512;--s:#16211d;--ink:#e8efeb;--mut:#92a39a;--g:#3fb596;--gt:#06231b;--br:#d8a94c;--ln:#27362f;--bad:#ef7676}}
+:root{--bg:#f2f5fa;--s:#fff;--ink:#0f1b2d;--mut:#5b6b82;--nv:#0b2545;--nv2:#14467f;--ac:#1d6fe8;--ac2:#19b6c9;--ln:#dde4ee;--ok:#1f9d6b;--wa:#e39a0b;--bad:#d64545;--sh:0 4px 14px rgba(11,37,69,.09)}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1220;--s:#121d31;--ink:#e6edf7;--mut:#8fa1ba;--nv:#07111f;--nv2:#0f2e55;--ac:#4a93ff;--ac2:#3cc7d8;--ln:#22314a;--ok:#35c28b;--wa:#f0b43a;--bad:#ef7676;--sh:none}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-header{background:var(--g);color:var(--gt);padding:calc(14px + env(safe-area-inset-top)) 16px 12px;border-bottom:4px solid var(--br)}
-h1{margin:0;font-size:1.35rem;letter-spacing:.2px}
-header p{margin:2px 0 0;opacity:.85;font-size:.9rem;text-transform:capitalize}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(135deg,var(--nv),var(--nv2));color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 18px}
+body[data-view=oggi] header{padding-bottom:58px}
+.hd{display:flex;align-items:center;gap:12px;max-width:640px;margin:0 auto}
+.lg{background:#fff;border-radius:12px;padding:6px 8px;display:flex;align-items:center;justify-content:center;min-width:48px;height:48px;color:var(--nv2);font-weight:800}
+.lg img{height:36px;max-width:120px;object-fit:contain;display:block}
+.hd>div{flex:1;min-width:0}
+h1{margin:0;font-size:1.25rem;font-weight:700}
+header p{margin:1px 0 0;opacity:.8;font-size:.85rem;text-transform:capitalize}
+.pill{font-size:.78rem;font-weight:700;padding:5px 10px;border-radius:20px;background:rgba(255,255,255,.15)}
+.pill.on{background:#1f9d6b}.pill.off{background:rgba(255,255,255,.18)}
 main{padding:14px 14px 0;max-width:640px;margin:0 auto}
-h2{font-size:1rem;margin:22px 0 8px;color:var(--mut);font-weight:600}
+body[data-view=oggi] main{margin-top:-40px}
+h2{font-size:.95rem;margin:22px 0 8px;color:var(--mut);font-weight:700}
 button,.b,select,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-.big{display:block;width:100%;padding:20px;border:0;border-radius:14px;background:var(--g);color:var(--gt);font-size:1.2rem;font-weight:700;box-shadow:0 3px 0 var(--br)}
-.sec{display:block;width:100%;margin-top:10px;padding:14px;border:2px solid var(--g);border-radius:14px;background:transparent;font-weight:600}
-.it{display:flex;gap:12px;align-items:center;background:var(--s);border:1px solid var(--ln);border-radius:12px;padding:12px;margin-bottom:8px}
-.it.dn{opacity:.5}
-.tm{font-weight:700;min-width:48px;color:var(--g)}
-.bd{flex:1;min-width:0}.bd b,.bd span{display:block;overflow-wrap:anywhere}.bd span{color:var(--mut);font-size:.92rem}
+button{cursor:pointer;transition:transform .12s}
+button:active,.b:active{transform:scale(.97)}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kp button{background:var(--s);border:1px solid var(--ln);border-left:4px solid var(--ac);border-radius:14px;padding:12px;text-align:left;box-shadow:var(--sh);color:var(--mut);font-size:.82rem}
+.kp button b{display:block;font-size:1.7rem;line-height:1.1;color:var(--ink)}
+.kp button:nth-child(2){border-left-color:var(--ac2)}.kp button:nth-child(3){border-left-color:var(--ok)}.kp button:nth-child(4){border-left-color:var(--nv2)}
+.kp button.w{border-left-color:var(--bad)}.kp button.w b{color:var(--bad)}
+.nx{margin-top:12px;padding:16px;border-radius:16px;background:linear-gradient(135deg,var(--ac),#1555b8);color:#fff;box-shadow:var(--sh)}
+.nx small{opacity:.85;font-size:.8rem}.nx b{display:block;font-size:1.2rem;margin-top:2px}.nx span{display:block;opacity:.9;font-size:.92rem;overflow-wrap:anywhere}
+.nx.e{background:var(--s);color:var(--ink);border:1px dashed var(--ln);box-shadow:none}.nx.e small{color:var(--mut)}
+.nr{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}.nr em{font-style:normal;font-weight:700}
+.nx .b{background:#fff;color:#0b2545;border:0;font-weight:700}
+.qa{display:grid;gap:10px;margin-top:12px}
+.big{display:block;width:100%;padding:18px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--nv2),var(--nv));color:#fff;font-size:1.1rem;font-weight:700;box-shadow:var(--sh)}
+.sec{display:block;width:100%;padding:14px;border:2px solid var(--ac);border-radius:14px;background:transparent;color:var(--ac);font-weight:700}
+.card{background:var(--s);border:1px solid var(--ln);border-radius:14px;padding:10px;box-shadow:var(--sh)}
+.ch{width:100%;height:auto;display:block}.ch rect{fill:var(--ln)}.ch rect.t{fill:var(--ac)}.ch text{fill:var(--ink);font-size:11px;font-weight:700}.ch text.l{fill:var(--mut);font-weight:400;text-transform:capitalize}
+.it{display:flex;gap:12px;align-items:center;background:var(--s);border:1px solid var(--ln);border-left:4px solid var(--ac);border-radius:12px;padding:12px;margin-bottom:8px;box-shadow:var(--sh)}
+.it.ok{border-left-color:var(--ok);opacity:.65}.it.late{border-left-color:var(--bad)}.it.now{border-left-color:var(--wa)}
+.tm{font-weight:800;min-width:50px;color:var(--ac)}
+.bd{flex:1;min-width:0}.bd b,.bd span{display:block;overflow-wrap:anywhere}.bd span{color:var(--mut);font-size:.9rem}
+.bd i{font-style:normal;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--bg);margin-left:6px;vertical-align:middle}
+.it.late .bd i{color:var(--bad)}.it.now .bd i{color:var(--wa)}.it.ok .bd i{color:var(--ok)}
 .ac{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.b{padding:8px 10px;border:1px solid var(--ln);border-radius:9px;background:var(--bg);text-decoration:none;font-size:.88rem;display:inline-block}
+.b{padding:8px 11px;border:1px solid var(--ln);border-radius:9px;background:var(--bg);text-decoration:none;font-size:.86rem;font-weight:600;display:inline-block}
 .b.x{color:var(--bad)}
 .em{color:var(--mut);margin:6px 2px}
-.note{background:var(--s);border-left:4px solid var(--br);padding:10px 12px;border-radius:8px;margin-top:14px;font-size:.92rem}
-.day{font-weight:700;margin:18px 0 8px;text-transform:capitalize}
-nav{position:fixed;inset:auto 0 0 0;display:flex;background:var(--s);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;padding:16px 4px;border:0;background:none;font-weight:600;color:var(--mut);border-top:3px solid transparent}
-nav button[aria-current=true]{color:var(--g);border-top-color:var(--br)}
-dialog{width:min(94vw,520px);max-height:92vh;border:0;border-radius:16px;padding:18px;background:var(--s);color:var(--ink)}
-dialog::backdrop{background:rgba(0,0,0,.5)}
+.note{background:var(--s);border-left:4px solid var(--wa);padding:10px 12px;border-radius:10px;margin-top:14px;font-size:.9rem;box-shadow:var(--sh)}
+.day{font-weight:700;margin:18px 0 8px;text-transform:capitalize;color:var(--nv2)}
+@media(prefers-color-scheme:dark){.day{color:var(--ac2)}}
+nav{position:fixed;inset:auto 0 0 0;display:flex;background:var(--s);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 16px rgba(11,37,69,.08)}
+nav button{flex:1;padding:9px 4px 8px;border:0;background:none;font-size:.74rem;font-weight:700;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;border-top:3px solid transparent}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=true]{color:var(--ac);border-top-color:var(--ac)}
+dialog{width:min(94vw,520px);max-height:92vh;border:0;border-radius:18px;padding:18px;background:var(--s);color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+dialog[open]{animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(28px);opacity:0}}
+dialog::backdrop{background:rgba(7,17,31,.6)}
 dialog h2{margin:0 0 10px;color:var(--ink);font-size:1.2rem}
-label{display:block;margin:10px 0 0;font-size:.88rem;color:var(--mut)}
-input:not([type=checkbox]),select,textarea{display:block;width:100%;margin-top:4px;padding:11px;border:1px solid var(--ln);border-radius:9px;background:var(--bg)}
+label{display:block;margin:10px 0 0;font-size:.85rem;font-weight:600;color:var(--mut)}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;margin-top:4px;padding:11px;border:1px solid var(--ln);border-radius:10px;background:var(--bg)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);border-color:var(--ac)}
 .r{display:flex;gap:8px;align-items:flex-start;margin-top:4px}.r input,.r textarea{margin-top:0;flex:1}
-.r button,.row button{padding:11px 12px;border:1px solid var(--ln);border-radius:9px;background:var(--bg)}
-.r button.on{background:var(--bad);color:#fff;border-color:var(--bad)}
+.r button,.row button{padding:11px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);font-weight:600}
+.r button.on{background:var(--bad);color:#fff;border-color:var(--bad);animation:pl 1s infinite}
+@keyframes pl{50%{opacity:.6}}
 .ck{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:1rem;margin-top:14px}
 .row{display:flex;gap:8px;margin-top:16px}.row button{flex:1}
-.pri{background:var(--g)!important;color:var(--gt);border-color:var(--g)!important;font-weight:700}
+.pri{background:var(--ac)!important;color:#fff;border-color:var(--ac)!important;font-weight:700}
 #msg{min-height:1.2em;margin:8px 0 0;color:var(--bad);font-size:.9rem}
-#ts{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .2s}
+#ts{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .2s}
 #ts.on{opacity:1}
-:focus-visible{outline:3px solid var(--br);outline-offset:2px}
+:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><h1>Greco Service</h1><p id="dt"></p></header>
+<header><div class="hd"><span class="lg"><img src="https://grecoservice.com/wp-content/uploads/2022/12/Logo_Greco_Service_old.jpg" alt="Greco Service" onerror="this.replaceWith(document.createTextNode('GS'))"></span><div><h1>Greco Service</h1><p id="dt"></p></div><span id="op" class="pill"></span></div></header>
 <main id="m"></main>
-<nav id="nv"><button data-tab="oggi">Oggi</button><button data-tab="chiamate">Chiamate</button><button data-tab="agenda">Agenda</button><button data-tab="clienti">Clienti</button></nav>
+<nav id="nv"><button data-tab="oggi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Oggi</button><button data-tab="chiamate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Chiamate</button><button data-tab="agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</button><button data-tab="clienti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 0 1 0 7M22 20c0-3-1.5-5-4-5.5"/></svg>Clienti</button></nav>
 <dialog id="sh"></dialog>
 <div id="ts" role="status"></div>
 <script>
@@ -80,18 +111,30 @@ const who=a=>D.clients.find(c=>c.id===a.cid)?.name||a.phone||'Senza nome';
 function toast(t){const e=$('#ts');e.textContent=t;e.className='on';setTimeout(()=>e.className='',2200)}
 let tab='oggi',q='',warned=0,rec=null;
 
-function apRow(a){return `<div class="it${a.done?' dn':''}"><div class="tm">${fT(a.start)}</div><div class="bd"><b>${esc(who(a))}</b><span>${esc(a.title)}</span></div><div class="ac">${a.phone?`<a class="b" href="tel:${esc(a.phone)}" data-call="${esc(a.phone)}">Chiama</a>`:''}<button class="b" data-done="${a.id}">${a.done?'Riapri':'Fatto'}</button><button class="b x" data-del="${a.id}" aria-label="Elimina appuntamento">✕</button></div></div>`}
+const st=a=>{if(a.done)return'ok';const d=new Date(a.start)-Date.now();return d<-18e5?'late':d<=18e5?'now':''};
+const BD={ok:'Fatto',late:'Scaduto',now:'Ora'};
+function apRow(a){const s=st(a);return `<div class="it ${s}"><div class="tm">${fT(a.start)}</div><div class="bd"><b>${esc(who(a))}${s?`<i>${BD[s]}</i>`:''}</b><span>${esc(a.title)}</span></div><div class="ac">${a.phone?`<a class="b" href="tel:${esc(a.phone)}" data-call="${esc(a.phone)}">Chiama</a>`:''}<button class="b" data-done="${a.id}">${a.done?'Riapri':'Fatto'}</button><button class="b x" data-del="${a.id}" aria-label="Elimina appuntamento">✕</button></div></div>`}
+const greet=()=>{const h=new Date().getHours();return h<13?'Buongiorno':h<18?'Buon pomeriggio':'Buonasera'};
+function hdr(){$('#dt').textContent=greet()+' · '+new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});const o=inHours(new Date()),p=$('#op');p.textContent=o?'Aperto':'Chiuso';p.className='pill '+(o?'on':'off')}
+function cd(a){const m=Math.round((new Date(a.start)-Date.now())/6e4);if(m<=-1)return`in corso da ${-m} min`;if(m<1)return'adesso';if(m>=1440)return fD(a.start);return'tra '+[Math.floor(m/60)&&Math.floor(m/60)+' h',m%60&&m%60+' min'].filter(Boolean).join(' ')}
+function chart(){const n=new Date(),ds=[...Array(7)].map((_,i)=>{const d=new Date(n);d.setDate(n.getDate()-6+i);return d}),v=ds.map(d=>D.calls.filter(c=>same(new Date(c.ts),d)).length),mx=Math.max(1,...v);
+ return `<svg viewBox="0 0 280 100" class="ch" role="img" aria-label="Chiamate degli ultimi 7 giorni">${v.map((x,i)=>{const t=Math.round(x/mx*54);return `<rect class="${i===6?'t':''}" x="${i*40+6}" y="${72-Math.max(t,3)}" width="28" height="${Math.max(t,3)}" rx="5"/><text x="${i*40+20}" y="${67-Math.max(t,3)}" text-anchor="middle">${x||''}</text><text class="l" x="${i*40+20}" y="90" text-anchor="middle">${ds[i].toLocaleDateString('it-IT',{weekday:'short'}).slice(0,3)}</text>`}).join('')}</svg>`}
 function callRow(c){const k=D.clients.find(x=>x.id===c.cid);return `<div class="it"><div class="bd"><b>${esc(k?.name||c.phone)}</b><span>${new Date(c.ts).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${esc(c.svc)}</span>${c.txt?`<span>${esc(c.txt)}</span>`:''}</div><div class="ac"><a class="b" href="tel:${esc(c.phone)}" data-call="${esc(c.phone)}">Richiama</a><button class="b" data-appt="${c.id}">Appuntamento</button></div></div>`}
 function notifBanner(){return ('Notification' in window&&Notification.permission==='default')?`<div class="note">Attiva le notifiche per ricevere il promemoria “salva questa chiamata” e gli avvisi prima degli appuntamenti. <button class="b" data-notif>Attiva notifiche</button></div>`:''}
 
 function render(){
  document.querySelectorAll('#nv button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab));
- $('#dt').textContent=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+ document.body.dataset.view=tab;hdr();
  const n=new Date(),day0=new Date(n.getFullYear(),n.getMonth(),n.getDate());
  let h='';
  if(tab==='oggi'){
-  const td=D.appts.filter(a=>same(new Date(a.start),n)).sort(byS);
-  h=`<button class="big" data-new="call">Registra chiamata</button><button class="sec" data-new="appt">Nuovo appuntamento</button>${notifBanner()}<h2>Appuntamenti di oggi</h2>${td.map(apRow).join('')||'<p class="em">Nessun appuntamento oggi.</p>'}<h2>Ultime chiamate</h2>${D.calls.slice(0,3).map(callRow).join('')||'<p class="em">Dopo una chiamata tocca “Registra chiamata” per salvare numero e motivo.</p>'}`;
+  const td=D.appts.filter(a=>same(new Date(a.start),n)).sort(byS),nw=Date.now(),up=D.appts.filter(a=>!a.done&&new Date(a.start)>=nw-18e5).sort(byS)[0],late=D.appts.filter(a=>st(a)==='late').length,tu=td.filter(a=>!a.done).length,ct=D.calls.filter(c=>same(new Date(c.ts),n)).length;
+  h=`<div class="kp"><button data-tab="agenda"><b>${tu}</b>Appuntamenti oggi</button><button data-tab="chiamate"><b>${ct}</b>Chiamate oggi</button><button data-tab="agenda"${late?' class="w"':''}><b>${late}</b>Da recuperare</button><button data-tab="clienti"><b>${D.clients.length}</b>Clienti</button></div>
+  ${up?`<div class="nx"><small>Prossimo appuntamento</small><b>${esc(who(up))}</b><span>${esc(up.title)}</span><div class="nr"><em>${fT(up.start)} · ${cd(up)}</em>${up.phone?`<a class="b" href="tel:${esc(up.phone)}" data-call="${esc(up.phone)}">Chiama</a>`:''}</div></div>`:`<div class="nx e"><small>Agenda libera</small><b>Nessun appuntamento in programma</b></div>`}
+  <div class="qa"><button class="big" data-new="call">Registra chiamata</button><button class="sec" data-new="appt">Nuovo appuntamento</button></div>${notifBanner()}
+  <h2>Appuntamenti di oggi</h2>${td.map(apRow).join('')||'<p class="em">Nessun appuntamento oggi.</p>'}
+  <h2>Chiamate ultimi 7 giorni</h2><div class="card">${chart()}</div>
+  <h2>Ultime chiamate</h2>${D.calls.slice(0,3).map(callRow).join('')||'<p class="em">Dopo una chiamata tocca “Registra chiamata” per salvare numero e motivo.</p>'}`;
  }else if(tab==='chiamate'){
   h=`<button class="big" data-new="call">Registra chiamata</button><div class="note">Il telefono non permette alle app web di leggere il registro chiamate. Chiama dai pulsanti “Chiama” dell’app: al ritorno ti chiede di salvare il numero. Per le chiamate ricevute usa “Registra chiamata” o “Incolla”.</div><h2>Registro chiamate</h2>${D.calls.slice(0,100).map(callRow).join('')||'<p class="em">Nessuna chiamata registrata.</p>'}`;
  }else if(tab==='agenda'){
@@ -122,15 +165,15 @@ function openSheet(o={}){
  <p id="msg" role="alert"></p>
  <div class="row"><button type="button" id="x">Annulla</button><button class="pri">Salva</button></div></form>`;
  const f=$('#f');
- f.ap.onchange=()=>$('#apb').hidden=!f.ap.checked;
- f.phone.onblur=()=>{const k=client(f.phone.value);if(k&&!f.name.value)f.name.value=k.name};
- $('#pa').onclick=()=>navigator.clipboard.readText().then(t=>{const m=t.match(/\+?\d[\d\s().-]{6,}\d/);if(m){f.phone.value=m[0].trim();f.phone.onblur()}else msg('Negli appunti non c’è nessun numero.')}).catch(()=>msg('Permesso negato: incolla il numero a mano.'));
+ f.elements.ap.onchange=()=>$('#apb').hidden=!f.elements.ap.checked;
+ f.elements.phone.onblur=()=>{const k=client(f.elements.phone.value);if(k&&!f.elements.name.value)f.elements.name.value=k.name};
+ $('#pa').onclick=()=>navigator.clipboard.readText().then(t=>{const m=t.match(/\+?\d[\d\s().-]{6,}\d/);if(m){f.elements.phone.value=m[0].trim();f.elements.phone.onblur()}else msg('Negli appunti non c’è nessun numero.')}).catch(()=>msg('Permesso negato: incolla il numero a mano.'));
  $('#x').onclick=()=>{if(rec)rec.stop();sh.close()};
  $('#mic').onclick=function(){
   const R=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!R)return msg('Dettatura non disponibile: usa il microfono della tastiera.');
   if(rec)return rec.stop();
-  const ta=f.txt,base=ta.value?ta.value.trim()+' ':'',b=this;rec=new R();rec.lang='it-IT';rec.interimResults=true;rec.continuous=true;
+  const ta=f.elements.txt,base=ta.value?ta.value.trim()+' ':'',b=this;rec=new R();rec.lang='it-IT';rec.interimResults=true;rec.continuous=true;
   rec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;ta.value=base+t};
   rec.onerror=e=>msg(e.error==='not-allowed'?'Consenti il microfono nelle impostazioni del browser.':'Dettatura interrotta.');
   rec.onend=()=>{rec=null;b.textContent='Detta';b.classList.remove('on')};
@@ -193,6 +236,7 @@ function pending(){
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){pending();render()}});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.url)handle(e.data.url)})}
+setInterval(()=>{if(!document.hidden&&!$('#sh').open&&(tab==='oggi'||tab==='agenda'))render()},6e4);
 render();sched();handle(location.href);
 </script>
 </body>
