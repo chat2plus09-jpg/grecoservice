@@ -99,20 +99,21 @@ code{display:block;overflow-wrap:anywhere;background:var(--bg);padding:8px;borde
 .gear{background:rgba(255,255,255,.15);border:0;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;flex:none}
 .gear svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round}
 dialog h2 .tg{font-size:.72rem}
+.tg.s{background:#7a5c99}.it.sp{border-left-color:#7a5c99}
 </style>
 </head>
 <body>
 <header><div class="hd"><span class="lg"><img src="logo.png" alt="Greco Service"></span><div><h1>Greco Service</h1><p id="dt"></p></div><span id="op" class="pill"></span><button class="gear" data-tab="altro" aria-label="Impostazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button></div></header>
 <main id="m"></main>
-<nav id="nv"><button data-tab="oggi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Oggi</button><button data-tab="chiamate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Chiamate</button><button data-tab="agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</button><button data-tab="lavori"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Lavori</button><button data-tab="clienti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 0 1 0 7M22 20c0-3-1.5-5-4-5.5"/></svg>Clienti</button></nav>
+<nav id="nv"><button data-tab="oggi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Oggi</button><button data-tab="chiamate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Chiamate</button><button data-tab="agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</button><button data-tab="lavori"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Lavori</button><button data-tab="clienti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 0 1 0 7M22 20c0-3-1.5-5-4-5.5"/></svg>Rubrica</button></nav>
 <dialog id="sh"></dialog>
 <div id="ts" role="status"></div>
 <script>
 const $=s=>document.querySelector(s),KEY='gs.v1';
 const SV=['Telefonia mobile','Telefonia fissa','Assistenza PC','Internet e reti','Riparazione TV','Antenna','Altro'];
-let D={clients:[],calls:[],appts:[],jobs:[]};
+let D={clients:[],calls:[],appts:[],jobs:[],sup:[]};
 try{D=Object.assign(D,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-D.jobs=D.jobs||[];
+D.jobs=D.jobs||[];D.sup=D.sup||[];
 const JST=['Ricevuto','In lavorazione','In attesa ricambio','Pronto','Consegnato'],AK=['Ritiro o riparazione in negozio','Intervento a domicilio','Consegna dispositivo','Sopralluogo o preventivo','Altro'],ES=['Informazioni date','Da richiamare','Preventivo','Passa in negozio','Risolta'];
 const DEF={rem:30,ask:true,mic:false,theme:'auto'};D.set=Object.assign({},DEF,D.set);
 const applyTheme=()=>{document.documentElement.dataset.theme=D.set.theme==='auto'?'':D.set.theme};applyTheme();
@@ -131,12 +132,12 @@ const byS=(a,b)=>a.start<b.start?-1:1;
 const inHours=d=>{d=new Date(d);const w=d.getDay(),m=d.getHours()*60+d.getMinutes();if(!w)return false;const am=m>=540&&m<780;return w===6?am:am||(m>=960&&m<1200)};
 const who=a=>D.clients.find(c=>c.id===a.cid)?.name||a.phone||'Senza nome';
 function toast(t){const e=$('#ts');e.textContent=t;e.className='on';setTimeout(()=>e.className='',2200)}
-let tab='oggi',q='',warned=0,rec=null,inst=null,jf='corso';
+let tab='oggi',q='',warned=0,rec=null,inst=null,jf='corso',rub='clienti';
 
 const st=a=>{if(a.done)return'ok';const d=new Date(a.start)-Date.now();return d<-18e5?'late':d<=18e5?'now':''};
 const BD={ok:'Fatto',late:'Scaduto',now:'Ora'};
 const wa=(p,t)=>{const n=norm(p);return 'https://wa.me/'+(n[0]==='+'?n.slice(1):'39'+n)+'?text='+encodeURIComponent(t)};
-function apRow(a){const s=st(a),nm=who(a),m=`Buongiorno ${nm}, le confermo l’appuntamento di ${fD(a.start)} alle ${fT(a.start)} presso Greco Service (Via J.F. Kennedy 7, Porto Cesareo).`;return `<div class="it ${s}"><div class="tm">${fT(a.start)}</div><div class="bd"><b><span class="tg a">Appuntamento</span>${esc(nm)}${s?`<i>${BD[s]}</i>`:''}</b><span>${esc(a.title)}</span></div><div class="ac">${a.phone?`<a class="b" href="tel:${esc(a.phone)}" data-call="${esc(a.phone)}">Chiama</a>`:''}${a.phone&&!a.done?`<a class="b" target="_blank" rel="noopener" href="${wa(a.phone,m)}">WhatsApp</a>`:''}<button class="b" data-done="${a.id}">${a.done?'Riapri':'Fatto'}</button><button class="b x" data-del="${a.id}" aria-label="Elimina appuntamento">✕</button></div></div>`}
+function apRow(a){const s=st(a),nm=who(a),m=`Buongiorno ${nm}, le confermo l’appuntamento di ${fD(a.start)} alle ${fT(a.start)} presso Greco Service (Via J.F. Kennedy 7, Porto Cesareo).`;return `<div class="it ${s}"><div class="tm">${fT(a.start)}</div><div class="bd"><b><span class="tg a">Appuntamento</span>${esc(nm)}${s?`<i>${BD[s]}</i>`:''}</b><span>${esc(a.title)}</span></div><div class="ac">${a.phone?`<a class="b" href="tel:${esc(a.phone)}" data-call="${esc(a.phone)}">Chiama</a>`:''}${a.phone&&!a.done?`<a class="b" target="_blank" rel="noopener" href="${wa(a.phone,m)}">WhatsApp</a>`:''}${a.where?`<a class="b" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.where)}">Mappe</a>`:''}<button class="b" data-ics="${a.id}">Calendario</button><button class="b" data-done="${a.id}">${a.done?'Riapri':'Fatto'}</button><button class="b x" data-del="${a.id}" aria-label="Elimina appuntamento">✕</button></div></div>`}
 const greet=()=>{const h=new Date().getHours();return h<13?'Buongiorno':h<18?'Buon pomeriggio':'Buonasera'};
 function hdr(){$('#dt').textContent=greet()+' · '+new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});const o=inHours(new Date()),p=$('#op');p.textContent=o?'Aperto':'Chiuso';p.className='pill '+(o?'on':'off')}
 function cd(a){const m=Math.round((new Date(a.start)-Date.now())/6e4);if(m<=-1)return`in corso da ${-m} min`;if(m<1)return'adesso';if(m>=1440)return fD(a.start);return'tra '+[Math.floor(m/60)&&Math.floor(m/60)+' h',m%60&&m%60+' min'].filter(Boolean).join(' ')}
@@ -171,10 +172,15 @@ function render(){
   const F={tutte:()=>true,corso:j=>j.st!=='Pronto'&&j.st!=='Consegnato',pronte:j=>j.st==='Pronto',consegnate:j=>j.st==='Consegnato'},L=D.jobs.filter(F[jf]);
   h=`<button class="big" data-new="job">Nuova riparazione</button><div class="chips">${[['corso','In corso'],['pronte','Pronte'],['consegnate','Consegnate'],['tutte','Tutte']].map(([k,t])=>`<button data-jf="${k}"${jf===k?' class="on"':''}>${t}</button>`).join('')}</div>${L.map(jobRow).join('')||'<p class="em">Nessuna riparazione in questo elenco.</p>'}`;
  }else if(tab==='clienti'){
-  const L=D.clients.filter(c=>(c.name+c.phone).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>a.name.localeCompare(b.name));
-  h=`<input id="q" type="search" placeholder="Cerca nome o numero" value="${esc(q)}" style="width:100%;padding:12px;border:1px solid var(--ln);border-radius:10px;background:var(--s);color:var(--ink)">
-  <h2>${L.length} clienti</h2>${L.map(c=>`<div class="it"><div class="bd"><b>${esc(c.name)}</b><span>${esc(c.phone)}${c.notes?' · '+esc(c.notes):''}</span></div><div class="ac">${c.phone?`<a class="b" href="tel:${esc(c.phone)}" data-call="${esc(c.phone)}">Chiama</a><a class="b" href="https://wa.me/39${norm(c.phone).replace('+','')}" target="_blank" rel="noopener">WhatsApp</a>`:''}<button class="b" data-edit="${c.id}">Modifica</button></div></div>`).join('')||'<p class="em">Nessun cliente salvato.</p>'}
-  `;
+  const seg=`<div class="chips">${[['clienti','Clienti'],['fornitori','Fornitori']].map(([k,t])=>`<button data-rub="${k}"${rub===k?' class="on"':''}>${t}</button>`).join('')}</div>`,
+  sr=`<input id="q" type="search" placeholder="Cerca" value="${esc(q)}" style="width:100%;padding:12px;border:1px solid var(--ln);border-radius:10px;background:var(--s);color:var(--ink)">`,ql=q.toLowerCase();
+  if(rub==='clienti'){
+   const L=D.clients.filter(c=>(c.name+c.phone).toLowerCase().includes(ql)).sort((a,b)=>a.name.localeCompare(b.name));
+   h=seg+sr+`<h2>${L.length} clienti</h2>${L.map(c=>`<div class="it"><div class="bd"><b>${esc(c.name)}</b><span>${esc(c.phone)}${c.notes?' · '+esc(c.notes):''}</span></div><div class="ac">${c.phone?`<a class="b" href="tel:${esc(c.phone)}" data-call="${esc(c.phone)}">Chiama</a><a class="b" href="${wa(c.phone,'')}" target="_blank" rel="noopener">WhatsApp</a><button class="b" data-vcf="${c.id}">Salva in rubrica</button>`:''}<button class="b" data-edit="${c.id}">Modifica</button></div></div>`).join('')||'<p class="em">Nessun cliente salvato.</p>'}`;
+  }else{
+   const L=D.sup.filter(s=>(s.name+s.cat+s.notes+s.url).toLowerCase().includes(ql)).sort((a,b)=>(b.fav?1:0)-(a.fav?1:0)||a.name.localeCompare(b.name));
+   h=seg+`<button class="big" data-new="sup">Aggiungi fornitore</button>`+sr+`<h2>${L.length} fornitori</h2>${L.map(supRow).join('')||'<p class="em">Salva qui i link dei tuoi fornitori: negozi online, portali ordini, listini, assistenza. Puoi anche condividere un link dal browser verso questa app.</p>'}`;
+  }
  }else{
   const S=D.set,np='Notification' in window?Notification.permission:'unsupported';
   const sw=(k,t,d)=>`<label class="sw"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" data-set="${k}"${S[k]?' checked':''}></label>`;
@@ -188,10 +194,11 @@ function render(){
   <h2>Avviso a fine chiamata (Android)</h2><div class="card"><p class="em">Il browser non può sapere quando una chiamata finisce. Con l’app gratuita MacroDroid ottieni una notifica a ogni chiamata terminata, ricevuta o effettuata, che apre il gestionale con il numero già inserito.</p>
   <ol class="gd"><li>Installa <b>MacroDroid</b> dal Play Store e concedi le autorizzazioni richieste.</li><li>Crea una macro con trigger <b>Chiamata terminata</b>, qualsiasi numero.</li><li>Aggiungi l’azione <b>Mostra notifica</b> con testo “Registra la chiamata con {call_number}”, e come azione al tocco <b>apri indirizzo web</b> con questo link:<code>${esc(location.origin+location.pathname)}?call={call_number}</code></li><li>Salva e attiva la macro. Per le chiamate perse crea una macro uguale con il trigger delle chiamate perse.</li></ol>
   <button class="b" data-copy>Copia indirizzo</button><p class="em">I nomi dei comandi possono cambiare un po’ tra le versioni di MacroDroid.</p></div>
-  <h2>Dati</h2><div class="row" style="margin-top:0"><button data-exp>Esporta backup</button><button data-imp>Importa backup</button></div><p class="em">I dati restano su questo telefono: esporta un backup ogni tanto.</p><button class="b x" data-wipe>Cancella tutti i dati</button>
+  <h2>Esporta per altre app</h2><div class="row" style="margin-top:0"><button data-csv="clients">Clienti (Excel)</button><button data-csv="jobs">Riparazioni (Excel)</button></div><p class="em">Si aprono con Excel o Fogli Google. Dalla Rubrica puoi salvare un cliente nei contatti del telefono, e dagli appuntamenti aggiungere l’evento al calendario.</p><h2>Dati</h2><div class="row" style="margin-top:0"><button data-exp>Esporta backup</button><button data-imp>Importa backup</button></div><p class="em">I dati restano su questo telefono: esporta un backup ogni tanto.</p><button class="b x" data-wipe>Cancella tutti i dati</button>
   ${inst?'<h2>Installazione</h2><button class="big" data-inst>Installa l’app sul telefono</button>':''}
   <p class="em" style="margin-top:22px;text-align:center">Greco Service · Porto Cesareo (LE)</p><input type="file" id="fi" accept="application/json" hidden>`;
  }
+ const bn=D.calls.filter(c=>c.esito==='Da richiamare').length+D.appts.filter(a=>st(a)==='late').length+D.jobs.filter(j=>j.st==='Pronto').length;try{(bn?navigator.setAppBadge&&navigator.setAppBadge(bn):navigator.clearAppBadge&&navigator.clearAppBadge())}catch(e){}
  $('#m').innerHTML=h;
  const qi=$('#q');if(qi)qi.oninput=e=>{q=e.target.value;const p=e.target.selectionStart;render();const x=$('#q');x.focus();x.setSelectionRange(p,p)};
  const fi=$('#fi');if(fi)fi.onchange=importB;
@@ -226,7 +233,7 @@ function openSheet(o={}){
  <label>Numero<div class="r"><input name="phone" type="tel" inputmode="tel" autocomplete="off" value="${esc(o.phone||'')}"><button type="button" id="pa">Incolla</button></div></label>
  <label>Nome<input name="name" value="${esc(c?.name||'')}" placeholder="Nome e cognome"></label>
  ${k==='call'?`<label>Servizio richiesto<select name="svc">${op(SV,o.svc)}</select></label>${mic('Motivo della chiamata','Scrivi o detta cosa chiede il cliente')}<label>Esito<select name="esito">${op(ES,'Informazioni date')}</select></label>`:''}
- ${k==='appt'?`<label>Tipo di appuntamento<select name="kind">${op(AK,o.kind)}</select></label><label>Servizio<select name="svc">${op(SV,o.svc)}</select></label><label>Data e ora<input type="datetime-local" name="when" value="${iso(nx)}"></label>${mic('Note','Scrivi o detta, ad esempio: lunedì alle 16')}`:''}
+ ${k==='appt'?`<label>Tipo di appuntamento<select name="kind">${op(AK,o.kind)}</select></label><label>Servizio<select name="svc">${op(SV,o.svc)}</select></label><label>Data e ora<input type="datetime-local" name="when" value="${iso(nx)}"></label><label>Indirizzo o luogo (facoltativo)<input name="where" placeholder="es. Via Roma 10, Porto Cesareo"></label>${mic('Note','Scrivi o detta, ad esempio: lunedì alle 16')}`:''}
  ${k==='job'?`<label>Dispositivo<input name="dev" placeholder="es. iPhone 12, TV Sharp 40 pollici, PC portatile"></label><label>Tipo<select name="svc">${op(SV,o.svc)}</select></label>${mic('Problema riscontrato','Scrivi o detta il guasto')}<label>Preventivo in euro<input name="price" type="number" inputmode="decimal" min="0" step="0.5"></label>`:''}
  <p id="hint" class="em"></p><p id="msg" role="alert"></p>
  <div class="row"><button type="button" id="x">Annulla</button><button class="pri">Salva</button></div></form>`;
@@ -254,7 +261,7 @@ function openSheet(o={}){
   if(k==='job'&&!v.dev.trim())return msg('Indica il dispositivo.');
   let cl=client(p);if(!cl){cl={id:uid(),name:nm||p,phone:p,notes:''};D.clients.push(cl)}else if(nm)cl.name=nm;
   if(k==='call')D.calls.unshift({id:uid(),ts:Date.now(),phone:p,cid:cl.id,svc:v.svc,txt,dir:o.dir||'',esito:v.esito});
-  if(k==='appt')D.appts.push({id:uid(),start:iso(w),cid:cl.id,phone:p,kind:v.kind,title:v.kind+' · '+v.svc+(txt?': '+txt:'')});
+  if(k==='appt')D.appts.push({id:uid(),start:iso(w),cid:cl.id,phone:p,kind:v.kind,where:(v.where||'').trim(),title:v.kind+' · '+v.svc+(txt?': '+txt:'')+(v.where&&v.where.trim()?' · '+v.where.trim():'')});
   if(k==='job')D.jobs.unshift({id:uid(),ts:Date.now(),cid:cl.id,phone:p,dev:v.dev.trim(),svc:v.svc,issue:txt,price:v.price,st:JST[0]});
   save();sh.close();render();sched();toast({call:'Chiamata registrata',appt:'Appuntamento in agenda',job:'Riparazione registrata'}[k]);
   if(k==='call'&&dt)setTimeout(()=>openSheet({k:'appt',phone:p,svc:v.svc,txt,when:dt}),300);
@@ -270,8 +277,39 @@ function openClient(id){
  $('#f').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));Object.assign(c,{name:v.name.trim()||c.name,phone:v.phone.trim(),notes:v.notes.trim()});save();sh.close();render()};
  sh.showModal();
 }
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return''}};
+const SC=['Ricambi','Telefonia','Informatica','TV e antenne','Accessori','Ordini online','Assistenza tecnica','Altro'];
+function supRow(s){return `<div class="it sp"><div class="bd"><b><span class="tg s">${esc(s.cat||'Fornitore')}</span>${esc(s.name)}${s.fav?' ★':''}</b>${s.url?`<span>${esc(host(s.url))}</span>`:''}${s.notes?`<span>${esc(s.notes)}</span>`:''}</div><div class="ac">${s.url?`<a class="b pri" target="_blank" rel="noopener" href="${esc(s.url)}">Apri sito</a>`:''}${s.phone?`<a class="b" href="tel:${esc(s.phone)}">Chiama</a>`:''}${s.email?`<a class="b" href="mailto:${esc(s.email)}">Email</a>`:''}<button class="b" data-sedit="${s.id}">Modifica</button></div></div>`}
+function openSup(o){
+ const s=typeof o==='string'?D.sup.find(x=>x.id===o):null,v=s||o||{},sh=$('#sh');
+ sh.innerHTML=`<form id="f"><h2><span class="tg s">Fornitore</span>${s?'Modifica':'Nuovo fornitore'}</h2>
+ <label>Link del sito o del portale ordini<div class="r"><input name="url" type="url" inputmode="url" placeholder="https://" value="${esc(v.url||'')}"><button type="button" id="pa">Incolla</button></div></label>
+ <label>Nome<input name="name" value="${esc(v.name||'')}" placeholder="es. Ingrosso Ricambi Lecce"></label>
+ <label>Categoria<select name="cat">${SC.map(c=>`<option${c===v.cat?' selected':''}>${c}</option>`).join('')}</select></label>
+ <label>Telefono<input name="phone" type="tel" value="${esc(v.phone||'')}"></label>
+ <label>Email<input name="email" type="email" value="${esc(v.email||'')}"></label>
+ <label>Note<textarea name="notes" rows="2" placeholder="Codice cliente, orari, referente">${esc(v.notes||'')}</textarea></label>
+ <label class="ck"><input type="checkbox" name="fav"${v.fav?' checked':''}> Preferito (in cima all’elenco)</label>
+ <p id="msg" role="alert"></p><div class="row"><button type="button" id="x">Annulla</button>${s?'<button type="button" id="d" class="b x">Elimina</button>':''}<button class="pri">Salva</button></div></form>`;
+ const E=$('#f').elements;
+ $('#x').onclick=()=>sh.close();
+ $('#pa').onclick=()=>navigator.clipboard.readText().then(t=>{const m=t.match(/https?:\/\/\S+/);if(m){E.url.value=m[0];if(!E.name.value)E.name.value=host(m[0])}else msg('Negli appunti non c’è nessun link.')}).catch(()=>msg('Permesso negato: incolla il link a mano.'));
+ if(s)$('#d').onclick=()=>{if(confirm('Eliminare questo fornitore?')){D.sup=D.sup.filter(x=>x.id!==s.id);save();sh.close();render()}};
+ $('#f').onsubmit=e=>{e.preventDefault();const w=Object.fromEntries(new FormData(e.target));let u=w.url.trim();if(u&&!/^https?:\/\//i.test(u))u='https://'+u;if(u){try{new URL(u)}catch(x){return msg('Il link non sembra valido.')}}
+  const nm=w.name.trim()||host(u);if(!nm)return msg('Inserisci almeno un nome o un link.');
+  const r={name:nm,url:u,cat:w.cat,phone:w.phone.trim(),email:w.email.trim(),notes:w.notes.trim(),fav:!!w.fav};
+  if(s)Object.assign(s,r);else D.sup.push(Object.assign({id:uid()},r));save();sh.close();rub='fornitori';render();toast('Fornitore salvato')};
+ sh.showModal();
+}
+function dl(t,type,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type}));a.download=name;a.click()}
+const ie=x=>String(x??'').replace(/[\\,;]/g,'\\$&').replace(/\n/g,'\\n');
+function ics(a){const s=new Date(a.start),e=new Date(+s+36e5),f=d=>`${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}T${z(d.getHours())}${z(d.getMinutes())}00`;
+ dl(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Greco Service//IT','BEGIN:VEVENT','UID:'+a.id+'@grecoservice','DTSTAMP:'+f(new Date()),'DTSTART:'+f(s),'DTEND:'+f(e),'SUMMARY:'+ie((a.kind||'Appuntamento')+' - '+who(a)),'DESCRIPTION:'+ie(a.title+(a.phone?' Tel. '+a.phone:'')),a.where?'LOCATION:'+ie(a.where):'','BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:Promemoria','END:VALARM','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n'),'text/calendar','appuntamento.ics')}
+function vcf(c){dl(['BEGIN:VCARD','VERSION:3.0','FN:'+ie(c.name),'TEL;TYPE=CELL:'+c.phone,c.notes?'NOTE:'+ie(c.notes):'','END:VCARD'].filter(Boolean).join('\r\n'),'text/vcard',c.name+'.vcf')}
+function csv(k){const R=k==='clients'?[['Nome','Telefono','Note'],...D.clients.map(c=>[c.name,c.phone,c.notes])]:[['Data','Cliente','Telefono','Dispositivo','Problema','Stato','Preventivo €'],...D.jobs.map(j=>[new Date(j.ts).toLocaleDateString('it-IT'),(D.clients.find(c=>c.id===j.cid)||{}).name||'',j.phone,j.dev,j.issue,j.st,j.price])];
+ dl('\ufeff'+R.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(';')).join('\r\n'),'text/csv','greco-service-'+k+'.csv')}
 function exportB(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='greco-service-backup-'+iso(new Date()).slice(0,10)+'.json';a.click()}
-function importB(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{const j=JSON.parse(t);if(!Array.isArray(j.clients))throw 0;if(confirm('Sostituire i dati attuali con il backup?')){D={clients:j.clients,calls:j.calls||[],appts:j.appts||[],jobs:j.jobs||[],set:Object.assign({},DEF,j.set)};applyTheme();save();render();sched();toast('Backup importato')}}).catch(()=>toast('File non valido'))}
+function importB(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{const j=JSON.parse(t);if(!Array.isArray(j.clients))throw 0;if(confirm('Sostituire i dati attuali con il backup?')){D={clients:j.clients,calls:j.calls||[],appts:j.appts||[],jobs:j.jobs||[],sup:j.sup||[],set:Object.assign({},DEF,j.set)};applyTheme();save();render();sched();toast('Backup importato')}}).catch(()=>toast('File non valido'))}
 
 async function notify(t,b,url){
  if(!('Notification' in window)||Notification.permission!=='granted')return;
@@ -283,7 +321,7 @@ function sched(){T.forEach(clearTimeout);T=[];D.appts.filter(a=>!a.done).forEach
 document.addEventListener('click',e=>{
  const t=e.target,g=s=>t.closest(s);let x;
  if(x=g('[data-tab]')){tab=x.dataset.tab;render();scrollTo(0,0)}
- else if(x=g('[data-new]'))openSheet({k:x.dataset.new});
+ else if(x=g('[data-new]'))x.dataset.new==='sup'?openSup():openSheet({k:x.dataset.new});
  else if(x=g('[data-call]')){const p=x.dataset.call;if(D.set.ask){localStorage.setItem('gs.pend',JSON.stringify({p,t:Date.now()}));notify('Registra la chiamata','Tocca per salvare '+p+' e annotare cosa serve','./?call='+encodeURIComponent(p)+'&t=out')}}
  else if(x=g('[data-appt]')){const c=D.calls.find(k=>k.id===x.dataset.appt);openSheet({k:'appt',phone:c.phone,svc:c.svc,txt:c.txt})}
  else if(x=g('[data-job]')){const c=D.calls.find(k=>k.id===x.dataset.job);openSheet({k:'job',phone:c.phone,svc:c.svc,txt:c.txt})}
@@ -291,6 +329,11 @@ document.addEventListener('click',e=>{
  else if(x=g('[data-adv]')){const j=D.jobs.find(k=>k.id===x.dataset.adv);j.st=JST[JST.indexOf(j.st)+1];save();render();toast(j.st==='Pronto'?'Pronta: avvisa il cliente con WhatsApp':'Stato: '+j.st)}
  else if(x=g('[data-jdel]')){if(confirm('Eliminare questa riparazione?')){D.jobs=D.jobs.filter(k=>k.id!==x.dataset.jdel);save();render()}}
  else if(x=g('[data-jf]')){jf=x.dataset.jf;render()}
+ else if(x=g('[data-rub]')){rub=x.dataset.rub;q='';render()}
+ else if(x=g('[data-sedit]'))openSup(x.dataset.sedit);
+ else if(x=g('[data-ics]'))ics(D.appts.find(k=>k.id===x.dataset.ics));
+ else if(x=g('[data-vcf]'))vcf(D.clients.find(k=>k.id===x.dataset.vcf));
+ else if(x=g('[data-csv]'))csv(x.dataset.csv);
  else if(x=g('[data-done]')){const a=D.appts.find(k=>k.id===x.dataset.done);a.done=!a.done;save();render();sched()}
  else if(x=g('[data-del]')){if(confirm('Eliminare questo appuntamento?')){D.appts=D.appts.filter(k=>k.id!==x.dataset.del);save();render();sched()}}
  else if(x=g('[data-edit]'))openClient(x.dataset.edit);
@@ -299,7 +342,7 @@ document.addEventListener('click',e=>{
  else if(g('[data-notif]'))Notification.requestPermission().then(()=>{render();sched()});
  else if(g('[data-ntest]'))notify('Notifica di prova','Le notifiche funzionano.','./');
  else if(g('[data-copy]')){const u=location.origin+location.pathname+'?call={call_number}';(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Indirizzo copiato')).catch(()=>prompt('Copia questo indirizzo:',u))}
- else if(g('[data-wipe]')){if(confirm('Cancellare tutti i dati dal telefono? Esporta prima un backup.')&&confirm('Sei sicuro? Non si può annullare.')){D={clients:[],calls:[],appts:[],jobs:[],set:D.set};save();render();sched()}}
+ else if(g('[data-wipe]')){if(confirm('Cancellare tutti i dati dal telefono? Esporta prima un backup.')&&confirm('Sei sicuro? Non si può annullare.')){D={clients:[],calls:[],appts:[],jobs:[],sup:[],set:D.set};save();render();sched()}}
  else if(g('[data-inst]')&&inst){inst.prompt();inst=null;render()}
 });
 
@@ -307,6 +350,8 @@ document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;if(tab==='altro')render()});
 function handle(url){
  const u=new URL(url,location.href),p=u.searchParams;let ph=p.get('call');if(ph)ph=(/^\s/.test(ph)?'+':'')+ph.replace(/\s/g,'');
+ const nw=p.get('new');if(nw&&!$('#sh').open){history.replaceState(null,'',location.pathname);return nw==='sup'?openSup():openSheet({k:nw})}
+ const lk=(p.get('url')||p.get('text')||'').match(/https?:\/\/\S+/);if(lk&&!ph&&!$('#sh').open){history.replaceState(null,'',location.pathname);tab='clienti';rub='fornitori';render();return openSup({url:lk[0],name:p.get('title')||''})}
  if(!ph){const m=(p.get('text')||p.get('title')||'').match(/\+?\d[\d\s().-]{6,}\d/);if(m)ph=m[0].trim()}
  if(ph&&!$('#sh').open){history.replaceState(null,'',location.pathname);openSheet({k:'call',phone:ph,dir:p.get('t')})}
 }
