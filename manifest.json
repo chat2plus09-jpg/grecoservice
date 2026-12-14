@@ -8,8 +8,48 @@
   "theme_color": "#1c2227",
   "lang": "it",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ],
-  "share_target": {"action": "./", "method": "GET", "params": {"title": "title", "text": "text"}}
+  "share_target": {
+    "action": "./",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  },
+  "shortcuts": [
+    {
+      "name": "Registra chiamata",
+      "short_name": "Chiamata",
+      "url": "./?new=call"
+    },
+    {
+      "name": "Nuovo appuntamento",
+      "short_name": "Appuntamento",
+      "url": "./?new=appt"
+    },
+    {
+      "name": "Nuova riparazione",
+      "short_name": "Riparazione",
+      "url": "./?new=job"
+    },
+    {
+      "name": "Aggiungi fornitore",
+      "short_name": "Fornitore",
+      "url": "./?new=sup"
+    }
+  ]
 }
