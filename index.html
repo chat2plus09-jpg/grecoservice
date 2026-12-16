@@ -35,13 +35,13 @@ button:active,.b:active{transform:scale(.97)}
 .kp button b{display:block;font-size:1.7rem;line-height:1.1;color:var(--ink)}
 .kp button:nth-child(2){border-left-color:var(--ac2)}.kp button:nth-child(3){border-left-color:var(--ok)}.kp button:nth-child(4){border-left-color:var(--nv2)}
 .kp button.w{border-left-color:var(--bad)}.kp button.w b{color:var(--bad)}
-.nx{margin-top:12px;padding:16px;border-radius:16px;background:linear-gradient(135deg,var(--ac),#a63f05);color:#fff;box-shadow:var(--sh)}
+.nx{margin-top:12px;padding:16px;border-radius:16px;background:linear-gradient(135deg,var(--ac),var(--nv2));color:#fff;box-shadow:var(--sh)}
 .nx small{opacity:.85;font-size:.8rem}.nx b{display:block;font-size:1.2rem;margin-top:2px}.nx span{display:block;opacity:.9;font-size:.92rem;overflow-wrap:anywhere}
 .nx.e{background:var(--s);color:var(--ink);border:1px dashed var(--ln);box-shadow:none}.nx.e small{color:var(--mut)}
 .nr{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}.nr em{font-style:normal;font-weight:700}
 .nx .b{background:#fff;color:#1c2227;border:0;font-weight:700}
 .qa{display:grid;gap:10px;margin-top:12px}
-.big{display:block;width:100%;padding:18px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--nv2),var(--nv));color:#fff;font-size:1.1rem;font-weight:700;box-shadow:var(--sh)}
+.big{display:block;width:100%;padding:18px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--ac),var(--nv2));color:#fff;font-size:1.1rem;font-weight:700;box-shadow:var(--sh)}
 .sec{display:block;width:100%;padding:14px;border:2px solid var(--ac);border-radius:14px;background:transparent;color:var(--ac);font-weight:700}
 .card{background:var(--s);border:1px solid var(--ln);border-radius:14px;padding:10px;box-shadow:var(--sh)}
 .ch{width:100%;height:auto;display:block}.ch rect{fill:var(--ln)}.ch rect.t{fill:var(--ac)}.ch text{fill:var(--ink);font-size:11px;font-weight:700}.ch text.l{fill:var(--mut);font-weight:400;text-transform:capitalize}
@@ -127,6 +127,39 @@ dialog h2 .tg{margin:0}
 .th{width:58px;height:58px;object-fit:cover;border-radius:8px;border:1px solid var(--ln);background:var(--bg);cursor:pointer}
 #pd img.big{width:100%;border-radius:10px;display:block}
 @media(max-width:380px){.hd{gap:8px}.lg{width:46px;height:46px}.lg img{width:38px;height:38px}nav button{font-size:.68rem}.b{padding:8px 9px}}
+/* tavolozze */
+:root[data-pal=blu]{--nv:#0f2a5c;--nv2:#1d4ed8;--ac:#2563eb;--ac2:#0ea5e9}
+@media(prefers-color-scheme:dark){:root[data-pal=blu]:not([data-theme=light]){--ac:#60a5fa;--ac2:#38bdf8}}
+:root[data-pal=blu][data-theme=dark]{--ac:#60a5fa;--ac2:#38bdf8}
+:root[data-pal=arancio]{--nv:#1c2227;--nv2:#39424a;--ac:#d9560a;--ac2:#f59e0b}
+@media(prefers-color-scheme:dark){:root[data-pal=arancio]:not([data-theme=light]){--ac:#ff8a3d;--ac2:#fbbf24}}
+:root[data-pal=arancio][data-theme=dark]{--ac:#ff8a3d;--ac2:#fbbf24}
+:root[data-pal=verde]{--nv:#064e3b;--nv2:#0f766e;--ac:#0f9d75;--ac2:#84cc16}
+@media(prefers-color-scheme:dark){:root[data-pal=verde]:not([data-theme=light]){--ac:#34d399;--ac2:#a3e635}}
+:root[data-pal=verde][data-theme=dark]{--ac:#34d399;--ac2:#a3e635}
+:root[data-pal=viola]{--nv:#3b1c6e;--nv2:#6d28d9;--ac:#7c3aed;--ac2:#ec4899}
+@media(prefers-color-scheme:dark){:root[data-pal=viola]:not([data-theme=light]){--ac:#a78bfa;--ac2:#f472b6}}
+:root[data-pal=viola][data-theme=dark]{--ac:#a78bfa;--ac2:#f472b6}
+:root[data-pal=grafite]{--nv:#111827;--nv2:#374151;--ac:#4b5563;--ac2:#f59e0b}
+@media(prefers-color-scheme:dark){:root[data-pal=grafite]:not([data-theme=light]){--ac:#9ca3af;--ac2:#fbbf24}}
+:root[data-pal=grafite][data-theme=dark]{--ac:#9ca3af;--ac2:#fbbf24}
+/* layout */
+.it{border:0;border-left:5px solid var(--ac);border-radius:18px;box-shadow:0 2px 10px rgba(15,23,42,.08)}
+header{border-radius:0 0 26px 26px}
+.kp button{border:0;border-radius:18px;box-shadow:0 2px 10px rgba(15,23,42,.08);padding:14px;position:relative;overflow:hidden}
+.kp button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--ac)}
+.kp button:nth-child(2)::after{background:var(--ac2)}.kp button:nth-child(3)::after{background:var(--ok)}.kp button:nth-child(4)::after{background:var(--nv2)}.kp button.w::after{background:var(--bad)}
+nav{inset:auto 12px calc(10px + env(safe-area-inset-bottom)) 12px;border-radius:24px;border:1px solid var(--ln);padding-bottom:0;box-shadow:0 8px 26px rgba(15,23,42,.2)}
+nav button{border-top:0;border-radius:18px;margin:5px 2px;padding:8px 2px}
+nav button[aria-current=true]{background:color-mix(in srgb,var(--ac) 15%,transparent);color:var(--ac)}
+body{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
+#ts{bottom:calc(116px + env(safe-area-inset-bottom))}
+.b{border-radius:22px;padding:9px 14px;min-height:38px}
+.big{border-radius:18px;padding:20px;font-size:1.15rem}
+.sec{border-radius:18px}
+.card{border:0;border-radius:18px}
+dialog{border-radius:24px}
+main h2{font-size:.78rem;letter-spacing:.6px;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -134,6 +167,7 @@ dialog h2 .tg{margin:0}
 <main id="m"></main>
 <nav id="nv"><button data-tab="oggi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Oggi</button><button data-tab="chiamate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Chiamate</button><button data-tab="agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</button><button data-tab="lavori"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Lavori</button><button data-tab="clienti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 0 1 0 7M22 20c0-3-1.5-5-4-5.5"/></svg>Rubrica</button></nav>
 <input id="pf" type="file" accept="image/*" multiple hidden>
+<input id="pc" type="file" accept="image/*" capture="environment" hidden>
 <dialog id="sh"></dialog>
 <dialog id="pd"></dialog>
 <div id="ts" role="status"></div>
@@ -144,8 +178,8 @@ let D={clients:[],calls:[],appts:[],jobs:[],sup:[]};
 try{D=Object.assign(D,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 D.jobs=D.jobs||[];D.seq=D.seq||0;D.sup=D.sup||[];
 const JST=['Ricevuto','In lavorazione','In attesa ricambio','Pronto','Consegnato'],AK=['Ritiro o riparazione in negozio','Intervento a domicilio','Consegna dispositivo','Sopralluogo o preventivo','Altro'],ES=['Informazioni date','Da richiamare','Preventivo','Passa in negozio','Risolta'];
-const DEF={rem:30,ask:true,mic:false,theme:'auto'};D.set=Object.assign({},DEF,D.set);
-const applyTheme=()=>{document.documentElement.dataset.theme=D.set.theme==='auto'?'':D.set.theme};applyTheme();
+const DEF={rem:30,ask:true,mic:false,theme:'auto',pal:'blu'};D.set=Object.assign({},DEF,D.set);
+const applyTheme=()=>{document.documentElement.dataset.theme=D.set.theme==='auto'?'':D.set.theme;document.documentElement.dataset.pal=D.set.pal};applyTheme();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('Memoria piena: esporta un backup')}};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const norm=p=>(p||'').replace(/[^\d+]/g,'').replace(/^00/,'+').replace(/^\+39/,'');
@@ -175,7 +209,7 @@ function repair(){let n=0;const by={},rel=()=>[...D.calls,...D.appts,...D.jobs];
   const k=norm(c.phone);if(k){if(by[k]){rel().forEach(x=>{if(x.cid===c.id)x.cid=by[k].id});n++;return false}by[k]=c}return true});
  save();render();toast(n?'Sistemati '+n+' elementi':'Nessun problema trovato')}
 const wa=(p,t)=>{const n=norm(p);return 'https://wa.me/'+(n[0]==='+'?n.slice(1):'39'+n)+'?text='+encodeURIComponent(t)};
-function apRow(a){const s=st(a),nm=who(a),m=`Buongiorno ${nm}, le confermo l’appuntamento di ${fD(a.start)} alle ${fT(a.start)} presso Greco Service (Via J.F. Kennedy 7, Porto Cesareo).`;return `<div class="it ${s}"><div class="tm">${fT(a.start)}</div><div class="bd"><b><span class="tg a">Appuntamento</span>${esc(nm)}${s?`<i>${BD[s]}</i>`:''}</b><span>${esc(a.title)}</span></div><div class="ac">${a.phone?`<a class="b" href="tel:${esc(a.phone)}" data-call="${esc(a.phone)}">Chiama</a>`:''}${a.phone&&!a.done?`<a class="b" target="_blank" rel="noopener" href="${wa(a.phone,m)}">WhatsApp</a>`:''}${a.where?`<a class="b" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.where)}">Mappe</a>`:''}<button class="b" data-ics="${a.id}">Calendario</button><button class="b" data-done="${a.id}">${a.done?'Riapri':'Fatto'}</button><button class="b x" data-del="${a.id}" aria-label="Elimina appuntamento">✕</button></div></div>`}
+function apRow(a){const s=st(a),nm=who(a),m=`Buongiorno ${nm}, le confermo l’appuntamento di ${fD(a.start)} alle ${fT(a.start)} presso Greco Service (Via J.F. Kennedy 7, Porto Cesareo).`;return `<div class="it ${s}"><div class="tm">${fT(a.start)}</div><div class="bd"><b><span class="tg a">Appuntamento</span>${esc(nm)}${s?`<i>${BD[s]}</i>`:''}</b><span>${esc(a.title)}</span></div><div class="ac">${a.phone?`<a class="b" href="tel:${esc(a.phone)}" data-call="${esc(a.phone)}">Chiama</a>`:''}${a.phone&&!a.done?`<a class="b" target="_blank" rel="noopener" href="${wa(a.phone,m)}">WhatsApp</a>`:''}${a.where?`<a class="b" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.where)}">Mappe</a>`:''}<button class="b" data-ics="${a.id}">Calendario</button><button class="b" data-aedit="${a.id}">Modifica</button><button class="b" data-done="${a.id}">${a.done?'Riapri':'Fatto'}</button><button class="b x" data-del="${a.id}" aria-label="Elimina appuntamento">✕</button></div></div>`}
 const greet=()=>{const h=new Date().getHours();return h<13?'Buongiorno':h<18?'Buon pomeriggio':'Buonasera'};
 function hdr(){$('#dt').textContent=greet()+' · '+new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});const o=inHours(new Date()),p=$('#op');p.textContent=o?'Aperto':'Chiuso';p.className='pill '+(o?'on':'off')}
 function cd(a){const m=Math.round((new Date(a.start)-Date.now())/6e4);if(m<=-1)return`in corso da ${-m} min`;if(m<1)return'adesso';if(m>=1440)return fD(a.start);return'tra '+[Math.floor(m/60)&&Math.floor(m/60)+' h',m%60&&m%60+' min'].filter(Boolean).join(' ')}
@@ -185,7 +219,7 @@ function callRow(c){const k=D.clients.find(x=>x.id===c.cid)||client(c.phone),nm=
  return `<div class="it kc${cb?' w':''}"><div class="bd"><b><span class="tg c">Chiamata</span>${esc(nm)}${DL[c.dir]?`<i>${DL[c.dir]}</i>`:''}</b><span>${k?esc(fmtP(c.phone))+' · ':''}${new Date(c.ts).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span>${mo?`<span>Motivo: <b>${esc(mo)}</b>${c.txt?' · '+esc(c.txt):''}</span>`:`<div class="chips mini">${MO.map(m=>`<button data-mo="${c.id}|${m}">${m}</button>`).join('')}</div>`}${cb?'<span style="color:var(--bad);font-weight:700">Da richiamare</span>':''}</div><div class="ac"><a class="b" href="tel:${esc(c.phone)}" data-call="${esc(c.phone)}">Richiama</a><button class="b" data-appt="${c.id}">Appuntamento</button><button class="b" data-job="${c.id}">Riparazione</button><button class="b" data-cedit="${c.id}">${k?'Modifica':'Salva numero'}</button>${cb?`<button class="b" data-calldone="${c.id}">Fatto</button>`:''}</div></div>`}
 function jobRow(j){const k=D.clients.find(x=>x.id===j.cid)||client(j.phone),nm=k?.name||fmtP(j.phone),nx=JST[JST.indexOf(j.st)+1],cl={Pronto:'jp',Consegnato:'jx','In attesa ricambio':'jw'}[j.st]||'j';
  const m=j.st==='Pronto'?`Buongiorno ${nm}, il suo ${j.dev} è pronto per il ritiro presso Greco Service. Orari: lun-ven 9-13 e 16-20, sabato 9-13.`:`Buongiorno ${nm}, aggiornamento sulla riparazione del suo ${j.dev}: ${j.st.toLowerCase()}. Greco Service`;
- return `<div class="it ${cl}"><div class="bd"><b><span class="tg j">Riparazione</span>${esc(j.dev)}<i>${j.st}</i></b><span>${esc(nm)}${j.price?' · € '+esc(j.price):''}</span>${j.issue?`<span>${esc(j.issue)}</span>`:''}${thumbs(j)}</div><div class="ac"><select class="jst" data-jst="${j.id}" aria-label="Stato della riparazione">${JST.map(s=>`<option${s===j.st?' selected':''}>${s}</option>`).join('')}</select>${nx?`<button class="b" data-adv="${j.id}">→ ${nx==='Consegnato'?'Consegnata':nx}</button>`:''}<button class="b" data-addph="${j.id}">Foto</button>${j.st==='Pronto'||j.st==='Consegnato'?`<button class="b pri" data-rec="${j.id}">Ricevuta di ritiro</button>`:''}${j.phone?`<a class="b" target="_blank" rel="noopener" href="${wa(j.phone,m)}">WhatsApp</a>`:''}<button class="b" data-jedit="${j.id}">Modifica</button><button class="b x" data-jdel="${j.id}" aria-label="Elimina riparazione">✕</button></div></div>`}
+ return `<div class="it ${cl}"><div class="bd"><b><span class="tg j">Riparazione</span>${esc(j.dev)}<i>${j.st}</i></b><span>${esc(nm)}${j.price?' · € '+esc(j.price):''}</span>${j.issue?`<span>${esc(j.issue)}</span>`:''}${thumbs(j)}</div><div class="ac"><select class="jst" data-jst="${j.id}" aria-label="Stato della riparazione">${JST.map(s=>`<option${s===j.st?' selected':''}>${s}</option>`).join('')}</select>${nx?`<button class="b" data-adv="${j.id}">→ ${nx==='Consegnato'?'Consegnata':nx}</button>`:''}<button class="b" data-cam="${j.id}">Scatta foto</button><button class="b" data-addph="${j.id}">Galleria</button>${j.st==='Pronto'||j.st==='Consegnato'?`<button class="b pri" data-rec="${j.id}">Ricevuta di ritiro</button>`:''}${j.phone?`<a class="b" target="_blank" rel="noopener" href="${wa(j.phone,m)}">WhatsApp</a>`:''}<button class="b" data-jedit="${j.id}">Modifica</button><button class="b x" data-jdel="${j.id}" aria-label="Elimina riparazione">✕</button></div></div>`}
 function notifBanner(){return ('Notification' in window&&Notification.permission==='default')?`<div class="note">Attiva le notifiche per ricevere il promemoria “salva questa chiamata” e gli avvisi prima degli appuntamenti. <button class="b" data-notif>Attiva notifiche</button></div>`:''}
 
 function render(){
@@ -215,7 +249,7 @@ function render(){
   sr=`<input id="q" type="search" placeholder="Cerca" value="${esc(q)}" style="width:100%;padding:12px;border:1px solid var(--ln);border-radius:10px;background:var(--s);color:var(--ink)">`,ql=q.toLowerCase();
   if(rub==='clienti'){
    const L=D.clients.filter(c=>(c.name+c.phone).toLowerCase().includes(ql)).sort((a,b)=>a.name.localeCompare(b.name));
-   h=seg+sr+`<h2>${L.length} clienti</h2>${L.map(c=>`<div class="it"><div class="bd"><b>${esc(c.name)}</b><span>${esc(c.phone)}${c.notes?' · '+esc(c.notes):''}</span></div><div class="ac">${c.phone?`<a class="b" href="tel:${esc(c.phone)}" data-call="${esc(c.phone)}">Chiama</a><a class="b" href="${wa(c.phone,'')}" target="_blank" rel="noopener">WhatsApp</a><button class="b" data-vcf="${c.id}">Salva in rubrica</button>`:''}<button class="b" data-edit="${c.id}">Modifica</button></div></div>`).join('')||'<p class="em">Nessun cliente salvato.</p>'}`;
+   h=seg+sr+`<button class="sec" data-impc style="margin-top:10px">Importa dalla rubrica del telefono</button><h2>${L.length} clienti</h2>${L.map(c=>`<div class="it"><div class="bd"><b>${esc(c.name)}</b><span>${esc(c.phone)}${c.notes?' · '+esc(c.notes):''}</span></div><div class="ac">${c.phone?`<a class="b" href="tel:${esc(c.phone)}" data-call="${esc(c.phone)}">Chiama</a><a class="b" href="${wa(c.phone,'')}" target="_blank" rel="noopener">WhatsApp</a><button class="b" data-vcf="${c.id}">Salva in rubrica</button>`:''}<button class="b" data-edit="${c.id}">Modifica</button></div></div>`).join('')||'<p class="em">Nessun cliente salvato.</p>'}`;
   }else{
    const L=D.sup.filter(s=>(s.name+s.cat+s.notes+s.url).toLowerCase().includes(ql)).sort((a,b)=>(b.fav?1:0)-(a.fav?1:0)||a.name.localeCompare(b.name));
    h=seg+`<button class="big" data-new="sup">Aggiungi fornitore</button>`+sr+`<h2>${L.length} fornitori</h2>${L.map(supRow).join('')||'<p class="em">Salva qui i link dei tuoi fornitori: negozi online, portali ordini, listini, assistenza. Puoi anche condividere un link dal browser verso questa app.</p>'}`;
@@ -229,7 +263,7 @@ function render(){
   ${sw('ask','Chiedi di registrare dopo la chiamata','Chiamando dai pulsanti dell’app, al ritorno ti chiede numero e motivo.')}
   <label class="sel"><span><b>Promemoria appuntamenti</b><small>Avviso prima dell’orario</small></span><select data-setv="rem">${op([[10,'10 min'],[15,'15 min'],[30,'30 min'],[60,'1 ora'],[120,'2 ore']],S.rem)}</select></label></div>
   <h2>Dettatura</h2><div class="card st">${sw('mic','Microfono acceso all’apertura','Parte subito quando apri “Registra chiamata”. Esempio: “Mario Rossi, schermo rotto, domani alle 10”: data e ora vengono riconosciute da sole.')}</div>
-  <h2>Aspetto</h2><div class="card st"><label class="sel"><span><b>Tema</b></span><select data-setv="theme">${op([['auto','Automatico'],['light','Chiaro'],['dark','Scuro']],S.theme)}</select></label></div>
+  <h2>Aspetto</h2><div class="card st"><label class="sel"><span><b>Colori</b></span><select data-setv="pal">${op([['blu','Blu'],['arancio','Arancio Greco'],['verde','Verde'],['viola','Viola'],['grafite','Grafite']],S.pal)}</select></label><label class="sel"><span><b>Tema</b></span><select data-setv="theme">${op([['auto','Automatico'],['light','Chiaro'],['dark','Scuro']],S.theme)}</select></label></div>
   <h2>App Avvisi per Android (consigliata)</h2><div class="card"><p class="em">Piccola app che vede le chiamate vere (ricevute, effettuate, perse) e a fine chiamata mostra una notifica: toccandola il numero viene salvato qui. Si scarica da GitHub: apri <a href="https://github.com/chat2plus09-jpg/grecoservice/actions" target="_blank" rel="noopener">la pagina Actions</a>, entra nell’ultimo “Build Android”, in fondo scarica <b>GrecoService-Avvisi</b>, estrai l’APK e installalo consentendo le origini sconosciute. All’apertura concedi chiamate e notifiche.</p></div>
   <h2>Alternativa: MacroDroid</h2><div class="card"><p class="em">Il browser non può sapere quando una chiamata finisce. Con l’app gratuita MacroDroid ottieni una notifica a ogni chiamata terminata, ricevuta o effettuata, che apre il gestionale con il numero già inserito.</p>
   <ol class="gd"><li>Installa <b>MacroDroid</b> dal Play Store e concedi le autorizzazioni richieste.</li><li>Crea una macro con trigger <b>Chiamata terminata</b>, qualsiasi numero.</li><li>Aggiungi l’azione <b>Mostra notifica</b> con testo “Registra la chiamata con {call_number}”, e come azione al tocco <b>apri indirizzo web</b> con questo link:<code>${esc(location.origin+location.pathname)}?call={call_number}</code></li><li>Salva e attiva la macro. Per le chiamate perse crea una macro uguale con il trigger delle chiamate perse.</li></ol>
@@ -264,26 +298,28 @@ function parseWhen(s){
 }
 function msg(t){const m=$('#msg');if(m)m.textContent=t}
 function openSheet(o={}){
- const k=o.k||'call',cc=o.id?D.calls.find(x=>x.id===o.id):null,ph0=o.phone||cc?.phone||'',c=client(ph0),sh=$('#sh');warned=0;let dt=null;
- const nx=o.when||(()=>{const d=new Date();d.setDate(d.getDate()+1);d.setHours(9,0,0,0);return d})();
+ const k=o.k||'call',cc=o.id?D.calls.find(x=>x.id===o.id):null,ca=o.aid?D.appts.find(x=>x.id===o.aid):null,ph0=o.phone||cc?.phone||ca?.phone||'',c=client(ph0)||(ca?D.clients.find(x=>x.id===ca.cid):null),sh=$('#sh');warned=0;let dt=null;
+ const nx=o.when||(ca?new Date(ca.start):(()=>{const d=new Date();d.setDate(d.getDate()+1);d.setHours(9,0,0,0);return d})());
  const op=(a,v)=>a.map(s=>`<option${s===v?' selected':''}>${s}</option>`).join(''),dir=cc?.dir||o.dir;
- const T={call:'Perché ha chiamato?',appt:'Fissa un appuntamento',job:'Nuova riparazione'}[k];
+ const T={call:'Perché ha chiamato?',appt:ca?'Modifica appuntamento':'Fissa un appuntamento',job:'Nuova riparazione'}[k];
  const mic=(l,ph,v)=>`<label>${l}<div class="r"><textarea name="txt" rows="3" placeholder="${ph}">${esc(v??o.txt??'')}</textarea><button type="button" id="mic">Detta</button></div></label>`;
  sh.innerHTML=`<form id="f"><h2><span class="tg ${k[0]}">${{call:'Chiamata',appt:'Appuntamento',job:'Riparazione'}[k]}</span>${T}</h2>
  ${k==='call'&&DL[dir]?`<p class="em">Chiamata ${DL[dir].toLowerCase()}${cc?' · '+new Date(cc.ts).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''}</p>`:''}
- <label>Numero<div class="r"><input name="phone" type="tel" inputmode="tel" autocomplete="off" value="${esc(ph0)}"><button type="button" id="pa">Incolla</button></div></label>
+ <label>Numero<div class="r"><input name="phone" type="tel" inputmode="tel" autocomplete="off" value="${esc(ph0)}"><button type="button" id="pa">Incolla</button><button type="button" id="pk">Rubrica</button></div></label>
  <label>Nome${k==='call'?' (facoltativo)':''}<input name="name" value="${esc(c?.name||'')}" placeholder="Nome e cognome"></label>
  ${k==='call'?`<div class="lb">Motivo della chiamata</div><div class="chips wr">${MO.map(m=>`<label class="chp"><input type="radio" name="mo" value="${m}"${m===cc?.motivo?' checked':''}><span>${m}</span></label>`).join('')}</div>${mic('Note','Scrivi o detta cosa chiede il cliente',cc?.txt)}<label class="ck"><input type="checkbox" name="cb"${cc&&isCb(cc)?' checked':''}> Da richiamare</label>`:''}
- ${k==='appt'?`<label>Data e ora<input type="datetime-local" name="when" value="${iso(nx)}"></label><label>Tipo<select name="kind">${op(AK,o.kind)}</select></label><label>Indirizzo o luogo (facoltativo)<input name="where" placeholder="es. Via Roma 10, Porto Cesareo"></label>${mic('Cosa si deve fare','Scrivi o detta, ad esempio: lunedì alle 16')}`:''}
- ${k==='job'?`<label>Dispositivo<input name="dev" placeholder="es. iPhone 12, TV Sharp 40 pollici, PC portatile"></label><label>Tipo<select name="svc">${op(SV,o.svc)}</select></label>${mic('Problema riscontrato','Scrivi o detta il guasto')}<label>Preventivo in euro<input name="price" type="number" inputmode="decimal" min="0" step="0.5"></label><label>Foto del dispositivo (facoltativo)<input name="fotos" type="file" accept="image/*" multiple></label>`:''}
+ ${k==='appt'?`<label>Data e ora<input type="datetime-local" name="when" value="${iso(nx)}"></label><label>Tipo<select name="kind">${op(AK,ca?.kind||o.kind)}</select></label><label>Indirizzo o luogo (facoltativo)<input name="where" placeholder="es. Via Roma 10, Porto Cesareo" value="${esc(ca?.where||'')}"></label>${mic('Cosa si deve fare','Scrivi o detta, ad esempio: lunedì alle 16',ca?noteOf(ca):undefined)}`:''}
+ ${k==='job'?`<label>Dispositivo<input name="dev" placeholder="es. iPhone 12, TV Sharp 40 pollici, PC portatile"></label><label>Tipo<select name="svc">${op(SV,o.svc)}</select></label>${mic('Problema riscontrato','Scrivi o detta il guasto')}<label>Preventivo in euro<input name="price" type="number" inputmode="decimal" min="0" step="0.5"></label><div class="lb">Foto del dispositivo (facoltativo)</div><div class="r"><button type="button" class="b" id="jc">Scatta foto</button><button type="button" class="b" id="jg">Dalla galleria</button></div><p class="em" id="fcount"></p><input id="jci" type="file" accept="image/*" capture="environment" hidden><input id="jgi" type="file" accept="image/*" multiple hidden>`:''}
  <p id="hint" class="em"></p><p id="msg" role="alert"></p>
  <div class="row"><button type="button" id="x">Annulla</button><button class="pri">Salva</button></div></form>`;
  const f=$('#f'),E=f.elements;
+ let sel=[];if(k==='job'){const fc=e=>{sel.push(...e.target.files);e.target.value='';$('#fcount').textContent=sel.length?sel.length+(sel.length>1?' foto pronte':' foto pronta'):''};$('#jci').onchange=fc;$('#jgi').onchange=fc;$('#jc').onclick=()=>$('#jci').click();$('#jg').onclick=()=>$('#jgi').click()}
  const auto=()=>{if(k==='job')return;const w=parseWhen(E.txt.value);if(!w)return;dt=w;if(k==='appt'){E.when.value=iso(w);$('#hint').textContent='Data riconosciuta dalla dettatura: '+fD(w)+' alle '+fT(w)}else $('#hint').textContent='Hai detto “'+fD(w)+' alle '+fT(w)+'”: dopo il salvataggio ti propongo di fissare l’appuntamento.'};
  E.txt.onchange=auto;
  E.phone.onblur=()=>{const x=client(E.phone.value);if(x&&!E.name.value)E.name.value=x.name};
  $('#pa').onclick=()=>navigator.clipboard.readText().then(t=>{const m=t.match(/\+?\d[\d\s().-]{6,}\d/);if(m){E.phone.value=m[0].trim();E.phone.onblur()}else msg('Negli appunti non c’è nessun numero.')}).catch(()=>msg('Permesso negato: incolla il numero a mano.'));
  $('#x').onclick=()=>{if(rec)rec.stop();sh.close()};
+ $('#pk').onclick=async()=>{const r=await pickContacts(false);if(r[0]){E.phone.value=r[0].phone;if(r[0].name)E.name.value=r[0].name;else E.phone.onblur()}};
  $('#mic').onclick=function(){
   const R=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!R)return msg('Dettatura non disponibile: usa il microfono della tastiera.');
@@ -303,10 +339,10 @@ function openSheet(o={}){
   if(k==='job'&&!v.dev.trim())return msg('Indica il dispositivo.');
   let cl=client(p);if(!cl&&(k!=='call'||nm)){cl={id:uid(),name:nm||p,phone:p,notes:''};D.clients.push(cl)}else if(cl&&nm)cl.name=nm;
   if(k==='call'){let c=cc;if(!c){c={id:uid(),ts:Date.now(),dir:''};D.calls.unshift(c)}Object.assign(c,{phone:p,txt,motivo:v.mo||c.motivo||'',cb:!!v.cb,esito:v.cb?'Da richiamare':'',cid:cl?cl.id:undefined,auto:false})}
-  if(k==='appt')D.appts.push({id:uid(),start:iso(w),cid:cl.id,phone:p,kind:v.kind,where:(v.where||'').trim(),title:v.kind+(txt?': '+txt:'')+(v.where&&v.where.trim()?' · '+v.where.trim():'')});
+  if(k==='appt'){const r={start:iso(w),cid:cl.id,phone:p,kind:v.kind,where:(v.where||'').trim(),note:txt,title:v.kind+(txt?': '+txt:'')+(v.where&&v.where.trim()?' · '+v.where.trim():'')};if(ca)Object.assign(ca,r);else D.appts.push(Object.assign({id:uid()},r))}
   let nj;if(k==='job'){nj={id:uid(),ts:Date.now(),cid:cl.id,phone:p,dev:v.dev.trim(),svc:v.svc,issue:txt,price:v.price,st:JST[0]};D.jobs.unshift(nj)}
-  save();sh.close();render();sched();toast({call:'Chiamata registrata',appt:'Appuntamento in agenda',job:'Riparazione registrata'}[k]);
-  if(nj&&E.fotos&&E.fotos.files.length)addPhotos(nj.id,[...E.fotos.files]);
+  save();sh.close();render();sched();toast({call:'Chiamata registrata',appt:ca?'Appuntamento aggiornato':'Appuntamento in agenda',job:'Riparazione registrata'}[k]);
+  if(nj&&sel.length)addPhotos(nj.id,sel);
   if(k==='call'&&dt)setTimeout(()=>openSheet({k:'appt',phone:p,txt,when:dt}),300);
  };
  if(!sh.open)sh.showModal();
@@ -371,9 +407,9 @@ function openJob(id){const j=D.jobs.find(x=>x.id===id),sh=$('#sh');
  <label>Problema riscontrato<textarea name="issue" rows="3">${esc(j.issue||'')}</textarea></label>
  <label>Importo in euro<input name="price" type="number" inputmode="decimal" min="0" step="0.5" value="${esc(j.price||'')}"></label>
  <label>Stato (scegli qualsiasi passaggio, anche saltando)<select name="st">${JST.map(s=>`<option${s===j.st?' selected':''}>${s}</option>`).join('')}</select></label>
- <div class="lb">Foto</div><div class="ths" id="pthr" data-j="${j.id}">${(j.ph||[]).map(p=>`<img class="th" data-ph="${p}" data-pv="${j.id}|${p}" alt="Foto del dispositivo">`).join('')||'<span class="em">Nessuna foto</span>'}</div><button type="button" class="b" id="ap">Aggiungi foto</button>
+ <div class="lb">Foto</div><div class="ths" id="pthr" data-j="${j.id}">${(j.ph||[]).map(p=>`<img class="th" data-ph="${p}" data-pv="${j.id}|${p}" alt="Foto del dispositivo">`).join('')||'<span class="em">Nessuna foto</span>'}</div><div class="r"><button type="button" class="b" id="ac">Scatta foto</button><button type="button" class="b" id="ap">Dalla galleria</button></div>
  <p id="msg" role="alert"></p><div class="row"><button type="button" id="x">Annulla</button><button class="pri">Salva</button></div></form>`;
- loadPh(sh);$('#x').onclick=()=>sh.close();$('#ap').onclick=()=>{$('#pf').dataset.j=id;$('#pf').click()};
+ loadPh(sh);$('#x').onclick=()=>sh.close();$('#ap').onclick=()=>{$('#pf').dataset.j=id;$('#pf').click()};$('#ac').onclick=()=>{$('#pc').dataset.j=id;$('#pc').click()};
  $('#f').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));if(!v.dev.trim())return msg('Indica il dispositivo.');
   const ch=v.st!==j.st;Object.assign(j,{dev:v.dev.trim(),issue:v.issue.trim(),price:v.price});sh.close();if(ch)setSt(j,v.st);else{save();render();toast('Riparazione aggiornata')}};
  if(!sh.open)sh.showModal()}
@@ -405,6 +441,13 @@ async function openReceipt(j){const pd=$('#pd');
  pd.innerHTML=`<h2>Ricevuta di ritiro ${r.num}</h2><img class="big" src="${url}" alt="Ricevuta di ritiro"><div class="row"><button type="button" id="px">Chiudi</button><button type="button" class="pri" id="rs">Invia al cliente</button></div><div class="row"><button type="button" id="rd">Scarica immagine</button>${j.phone?`<a class="b" id="rt" target="_blank" rel="noopener" href="${wa(j.phone,r.txt)}" style="flex:1;text-align:center">Solo testo WhatsApp</a>`:''}</div>`;
  $('#px').onclick=()=>pd.close();$('#rd').onclick=()=>dl(blob,'image/png',fn);
  $('#rs').onclick=async()=>{const f=new File([blob],fn,{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'Ricevuta di ritiro',text:'Buongiorno '+r.nm+', ecco la ricevuta di ritiro del suo '+j.dev+'. Greco Service'});else{dl(blob,'image/png',fn);toast('Immagine scaricata: allegala al messaggio');if(j.phone)window.open(wa(j.phone,r.txt),'_blank')}}catch(e){if(e.name!=='AbortError')toast('Condivisione non riuscita')}}}
+async function pickContacts(multi){
+ if(!('contacts' in navigator&&'ContactsManager' in window)){toast('Questo browser non può leggere la rubrica: usa Chrome su Android');return[]}
+ try{const r=await navigator.contacts.select(['name','tel'],{multiple:!!multi});return r.map(c=>({name:(c.name&&c.name[0])||'',phone:((c.tel&&c.tel[0])||'').replace(/\s+/g,' ').trim()})).filter(c=>c.phone||c.name)}catch(e){return[]}}
+async function importContacts(){const r=await pickContacts(true);let n=0;
+ for(const c of r){if(!c.phone||dig(c.phone)<6||client(c.phone))continue;D.clients.push({id:uid(),name:c.name||c.phone,phone:c.phone,notes:''});n++}
+ if(r.length){save();render();toast(n?n+(n>1?' contatti importati':' contatto importato'):'Erano già tutti in rubrica')}}
+const noteOf=a=>a.note!==undefined?a.note:(a.title||'').replace(/^[^:]*: ?/,'');
 function exportB(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='greco-service-backup-'+iso(new Date()).slice(0,10)+'.json';a.click()}
 function importB(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{const j=JSON.parse(t);if(!Array.isArray(j.clients))throw 0;if(confirm('Sostituire i dati attuali con il backup?')){D={clients:j.clients,calls:j.calls||[],appts:j.appts||[],jobs:j.jobs||[],sup:j.sup||[],seq:j.seq||0,set:Object.assign({},DEF,j.set)};applyTheme();save();render();sched();toast('Backup importato')}}).catch(()=>toast('File non valido'))}
 
@@ -426,6 +469,9 @@ document.addEventListener('click',e=>{
  else if(x=g('[data-adv]')){const j=D.jobs.find(k=>k.id===x.dataset.adv);setSt(j,JST[JST.indexOf(j.st)+1])}
  else if(x=g('[data-jdel]')){if(confirm('Eliminare questa riparazione?')){D.jobs=D.jobs.filter(k=>k.id!==x.dataset.jdel);save();render()}}
  else if(x=g('[data-jf]')){jf=x.dataset.jf;render()}
+ else if(x=g('[data-cam]')){$('#pc').dataset.j=x.dataset.cam;$('#pc').click()}
+ else if(x=g('[data-aedit]'))openSheet({k:'appt',aid:x.dataset.aedit});
+ else if(g('[data-impc]'))importContacts();
  else if(x=g('[data-addph]')){$('#pf').dataset.j=x.dataset.addph;$('#pf').click()}
  else if(x=g('[data-rec]'))openReceipt(D.jobs.find(k=>k.id===x.dataset.rec));
  else if(x=g('[data-jedit]'))openJob(x.dataset.jedit);
@@ -450,9 +496,9 @@ document.addEventListener('click',e=>{
  else if(g('[data-inst]')&&inst){inst.prompt();inst=null;render()}
 });
 
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.jst){setSt(D.jobs.find(k=>k.id===t.dataset.jst),t.value)}else if(t.dataset&&t.dataset.set){D.set[t.dataset.set]=t.checked;save()}else if(t.dataset&&t.dataset.setv){D.set[t.dataset.setv]=isNaN(t.value)?t.value:+t.value;save();if(t.dataset.setv==='theme')applyTheme();sched()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.jst){setSt(D.jobs.find(k=>k.id===t.dataset.jst),t.value)}else if(t.dataset&&t.dataset.set){D.set[t.dataset.set]=t.checked;save()}else if(t.dataset&&t.dataset.setv){D.set[t.dataset.setv]=isNaN(t.value)?t.value:+t.value;save();if(t.dataset.setv==='theme'||t.dataset.setv==='pal')applyTheme();sched()}});
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;if(tab==='altro')render()});
-$('#pf').onchange=e=>{const t=e.target,j=t.dataset.j,fl=[...t.files];t.value='';if(fl.length)addPhotos(j,fl)};
+const pfh=e=>{const t=e.target,j=t.dataset.j,fl=[...t.files];t.value='';if(fl.length)addPhotos(j,fl)};$('#pf').onchange=pfh;$('#pc').onchange=pfh;
 function handle(url){
  const u=new URL(url,location.href),p=u.searchParams;let ph=p.get('call');if(ph)ph=(/^\s/.test(ph)?'+':'')+ph.replace(/\s/g,'');
  const nw=p.get('new');if(nw&&!$('#sh').open){history.replaceState(null,'',location.pathname);return nw==='sup'?openSup():openSheet({k:nw})}
